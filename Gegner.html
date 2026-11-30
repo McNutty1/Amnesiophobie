@@ -140,7 +140,7 @@
             <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
                 <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center bg-zinc-50/50 dark:bg-zinc-900/50">
                     <h2 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                        Letzte Begegnungen
+                        Direktduell erfassen
                     </h2>
                     <span class="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums" id="h2h-count-badge">0 Duelle</span>
                 </div>
@@ -149,19 +149,19 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label for="h2h-own-score" class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 block mb-1">Eigene Punkte</label>
-                            <input type="number" id="h2h-own-score" step="1" min="0" placeholder="0" required
+                            <input type="number" id="h2h-own-score" step="1" min="0" placeholder="0"
                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-center font-semibold text-sm text-zinc-900 dark:text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                         </div>
                         <div>
                             <label for="h2h-opp-score" class="text-[11px] font-semibold text-zinc-600 dark:text-zinc-400 block mb-1">Punkte Gegner</label>
-                            <input type="number" id="h2h-opp-score" step="1" min="0" placeholder="0" required
+                            <input type="number" id="h2h-opp-score" step="1" min="0" placeholder="0"
                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-center font-semibold text-sm text-zinc-900 dark:text-zinc-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="h2h-date" class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block mb-1">Datum / Saison</label>
+                            <label for="h2h-date" class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 block mb-1">Saison</label>
                             <input type="text" id="h2h-date" placeholder=""
                                    class="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                         </div>
@@ -172,7 +172,40 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 font-semibold text-xs transition flex items-center justify-center gap-2">
+                    <!-- Toggle für optionale Aufstellungs- & Kategorie-Erfassung -->
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleH2HLineupSection()" id="h2h-lineup-toggle-btn"
+                                class="w-full py-1.5 px-3 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600 text-xs font-medium text-zinc-600 dark:text-zinc-300 flex items-center justify-between transition">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-zinc-500"></i>
+                                Aufstellung
+                            </span>
+                            <i data-lucide="chevron-down" id="h2h-lineup-chevron" class="w-3.5 h-3.5 text-zinc-400 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Lineup & Categories Container -->
+                    <div id="h2h-lineup-wrapper" class="hidden space-y-3 pt-1">
+                        <!-- Team Switcher Tabs -->
+                        <div class="grid grid-cols-2 p-1 bg-zinc-100 dark:bg-zinc-950 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-medium">
+                            <button type="button" id="h2h-tab-own" onclick="switchH2HLineupTab('own')"
+                                    class="py-1.5 px-2 rounded-md bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-2xs transition">
+                                AMP
+                            </button>
+                            <button type="button" id="h2h-tab-opp" onclick="switchH2HLineupTab('opp')"
+                                    class="py-1.5 px-2 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 transition">
+                                Gegner
+                            </button>
+                        </div>
+
+                        <!-- Eigene Aufstellung Inputs -->
+                        <div id="h2h-own-players-container" class="space-y-2.5"></div>
+
+                        <!-- Gegner Aufstellung Inputs -->
+                        <div id="h2h-opp-players-container" class="space-y-2.5 hidden"></div>
+                    </div>
+
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-semibold text-xs transition flex items-center justify-center gap-2">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Begegnung hinzufügen
                     </button>
                 </form>
@@ -234,17 +267,27 @@
                 </div>
             </div>
 
-            <!-- Head-to-Head Dashboard Section (dynamisch ein-/ausgeblendet oder kompakt dargestellt) -->
+            <!-- Head-to-Head Dashboard Section -->
             <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-5" id="h2h-dashboard-card">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-3.5">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                     <h3 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-                        Letzte Begegnungen
+						Letzte Begegnungen
                     </h3>
                     <div id="h2h-avg-comparison" class="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
                         <!-- Ø Vergleich wird per JS eingefügt -->
                     </div>
                 </div>
-                <div id="h2h-dashboard-list" class="space-y-2">
+
+                <!-- Option: Gegner-Daten aus H2H in Gesamt-Scouting einbeziehen -->
+                <div id="h2h-merge-toggle-row" class="hidden mb-3.5 pb-3 border-b border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+                    <label for="h2h-include-in-scouting" class="text-[11px] text-zinc-600 dark:text-zinc-400 cursor-pointer select-none">
+                        Daten aus Direktduellen in die Gesamt-Analyse einbeziehen
+                    </label>
+                    <input type="checkbox" id="h2h-include-in-scouting" checked onchange="toggleH2HScoutingMerge(this.checked)"
+                           class="rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 focus:ring-zinc-900 cursor-pointer">
+                </div>
+
+                <div id="h2h-dashboard-list" class="space-y-2.5">
                     <p class="text-xs text-zinc-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>
                 </div>
             </div>
@@ -255,6 +298,7 @@
                     <h3 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100">
                         Kategorie-Analyse
                     </h3>
+                    <span id="scouting-source-hint" class="text-[11px] text-zinc-400"></span>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="category-grid">
@@ -332,14 +376,19 @@
         let appData = {
             opponentName: 'Unbekannter Gegner',
             matches: [],
-            headToHead: []
+            headToHead: [],
+            includeH2HInScouting: true
         };
+
+        let h2hLineupOpen = false;
+        let expandedH2HDetails = {};
 
         function normalizeAppData(data) {
             return {
                 opponentName: data && data.opponentName ? data.opponentName : 'Unbekannter Gegner',
                 matches: Array.isArray(data && data.matches) ? data.matches : [],
-                headToHead: Array.isArray(data && data.headToHead) ? data.headToHead : []
+                headToHead: Array.isArray(data && data.headToHead) ? data.headToHead : [],
+                includeH2HInScouting: data && typeof data.includeH2HInScouting === 'boolean' ? data.includeH2HInScouting : true
             };
         }
 
@@ -391,6 +440,7 @@
                 document.getElementById('opponent-name-input').value = paramName;
             }
             renderInputForm();
+            renderH2HLineupInputs();
             renderAllAnalyses();
             await fetchGithubFileList(paramGegner, paramName);
         };
@@ -407,10 +457,18 @@
                 } catch(e) {}
             }
             document.getElementById('opponent-name-input').value = appData.opponentName || '';
+            const mergeCheckbox = document.getElementById('h2h-include-in-scouting');
+            if (mergeCheckbox) mergeCheckbox.checked = appData.includeH2HInScouting;
         }
 
         function updateOpponentName(val) {
             appData.opponentName = val.trim() || 'Unbekannter Gegner';
+            saveToStorage();
+            renderAllAnalyses();
+        }
+
+        function toggleH2HScoutingMerge(checked) {
+            appData.includeH2HInScouting = checked;
             saveToStorage();
             renderAllAnalyses();
         }
@@ -482,9 +540,12 @@
 
                 if (importedData && importedData.matches) {
                     appData = normalizeAppData(importedData);
+                    expandedH2HDetails = {};
                     saveToStorage();
                     document.getElementById('opponent-name-input').value = appData.opponentName || '';
+                    document.getElementById('h2h-include-in-scouting').checked = appData.includeH2HInScouting;
                     renderInputForm();
+                    renderH2HLineupInputs();
                     renderAllAnalyses();
                     showToast(`Daten für ${appData.opponentName} geladen`);																			
                 } else {
@@ -495,37 +556,33 @@
             }
         }
 
-        // Render Input Form for 4 Positions
-        function renderInputForm() {
-            const container = document.getElementById('player-inputs-container');
+        // Helper: Baut eine 4-Spieler-Eingabemaske für ein Präfix ('p' für Spieltag, 'h2h-own' / 'h2h-opp' für Direktduell)
+        function buildPlayerSlotInputs(container, prefix, isRequired) {
             container.innerHTML = '';
-            
-            document.getElementById('form-match-label').innerText = `Spieltag #${appData.matches.length + 1}`;
-            document.getElementById('matches-count-badge').innerText = `${appData.matches.length} ${appData.matches.length === 1 ? 'Spieltag' : 'Spieltage'}`;
-            document.getElementById('team-total-score').value = '';														   
+            const reqAttr = isRequired ? 'required' : '';
 
             for (let pos = 1; pos <= 4; pos++) {
                 const catOptions = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
 
                 const div = document.createElement('div');
-                div.className = "p-3 bg-zinc-50/70 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 rounded-lg space-y-2.5";
+                div.className = "p-2.5 bg-zinc-50/70 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 rounded-lg space-y-2";
                 div.innerHTML = `
                     <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-200/80 dark:border-zinc-800">
                         <span class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">Pos. ${pos}</span>
-                        <input type="text" id="p-name-${pos}" placeholder="Spielername" required
-                               class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2.5 py-1 text-xs font-medium text-zinc-900 dark:text-zinc-100 w-48 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
+                        <input type="text" id="${prefix}-name-${pos}" placeholder="Spielername" ${reqAttr}
+                               class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2.5 py-1 text-xs font-medium text-zinc-900 dark:text-zinc-100 w-44 sm:w-48 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-2 gap-2">
                         <!-- Kategorie 1 -->
-                        <div class="space-y-1.5">
-                            <select id="p-cat1-${pos}" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
+                        <div class="space-y-1">
+                            <select id="${prefix}-cat1-${pos}" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                                 ${catOptions}
                             </select>
                             <div class="flex items-center justify-between text-[11px] text-zinc-500 px-0.5">
-                                <span>Richtige Antworten:</span>
+                                <span>Punkte:</span>
                                 <div class="flex items-center gap-1 tabular-nums">
-                                    <input type="number" id="p-correct1-${pos}" min="0" max="2" value="2" required
+                                    <input type="number" id="${prefix}-correct1-${pos}" min="0" max="2" value="2" ${reqAttr}
                                            class="w-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded px-1 py-0.5 text-center text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                                     <span>/ 2</span>
                                 </div>
@@ -533,16 +590,16 @@
                         </div>
 
                         <!-- Kategorie 2 -->
-                        <div class="space-y-1.5">
-                            <select id="p-cat2-${pos}" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
+                        <div class="space-y-1">
+                            <select id="${prefix}-cat2-${pos}" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md px-2 py-1 text-xs text-zinc-800 dark:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100">
                                 ${catOptions}
                             </select>
                             <div class="flex items-center justify-between text-[11px] text-zinc-500 px-0.5">
-                                <span>Richtige Antworten:</span>
+                                <span>Punkte:</span>
                                 <div class="flex items-center gap-1 tabular-nums">
-                                    <input type="number" id="p-correct2-${pos}" min="0" max="2" value="2" required
+                                    <input type="number" id="${prefix}-correct2-${pos}" min="0" max="2" value="2" ${reqAttr}
                                            class="w-10 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded px-1 py-0.5 text-center text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                                     <span>/ 2</span>
+                                    <span>/ 2</span>
                                 </div>
                             </div>
                         </div>
@@ -551,7 +608,7 @@
                 container.appendChild(div);
 
                 if (pos <= 4) {
-                    const select2 = document.getElementById(`p-cat2-${pos}`);
+                    const select2 = document.getElementById(`${prefix}-cat2-${pos}`);
                     if (select2 && select2.options.length > pos) {
                         select2.selectedIndex = pos;
                     }
@@ -559,23 +616,82 @@
             }
         }
 
+        // Render Input Form for Spieltag
+        function renderInputForm() {
+            const container = document.getElementById('player-inputs-container');
+            document.getElementById('form-match-label').innerText = `Spieltag #${appData.matches.length + 1}`;
+            document.getElementById('matches-count-badge').innerText = `${appData.matches.length} ${appData.matches.length === 1 ? 'Spieltag' : 'Spieltage'}`;
+            document.getElementById('team-total-score').value = '';
+            buildPlayerSlotInputs(container, 'p', true);
+        }
+
+        // Render Optional H2H Lineup Forms (Own & Opponent)
+        function renderH2HLineupInputs() {
+            buildPlayerSlotInputs(document.getElementById('h2h-own-players-container'), 'h2h-own', false);
+            buildPlayerSlotInputs(document.getElementById('h2h-opp-players-container'), 'h2h-opp', false);
+        }
+
+        function toggleH2HLineupSection() {
+            h2hLineupOpen = !h2hLineupOpen;
+            const wrapper = document.getElementById('h2h-lineup-wrapper');
+            const chevron = document.getElementById('h2h-lineup-chevron');
+            if (h2hLineupOpen) {
+                wrapper.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                wrapper.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        function switchH2HLineupTab(side) {
+            const ownBtn = document.getElementById('h2h-tab-own');
+            const oppBtn = document.getElementById('h2h-tab-opp');
+            const ownContainer = document.getElementById('h2h-own-players-container');
+            const oppContainer = document.getElementById('h2h-opp-players-container');
+
+            const activeClasses = ['bg-white', 'dark:bg-zinc-800', 'text-zinc-900', 'dark:text-zinc-100', 'shadow-2xs'];
+            const inactiveClasses = ['text-zinc-500', 'dark:text-zinc-400'];
+
+            if (side === 'own') {
+                ownBtn.classList.add(...activeClasses);
+                ownBtn.classList.remove(...inactiveClasses);
+                oppBtn.classList.remove(...activeClasses);
+                oppBtn.classList.add(...inactiveClasses);
+                ownContainer.classList.remove('hidden');
+                oppContainer.classList.add('hidden');
+            } else {
+                oppBtn.classList.add(...activeClasses);
+                oppBtn.classList.remove(...inactiveClasses);
+                ownBtn.classList.remove(...activeClasses);
+                ownBtn.classList.add(...inactiveClasses);
+                oppContainer.classList.remove('hidden');
+                ownContainer.classList.add('hidden');
+            }
+        }
+
+        function readPlayerSlots(prefix, onlyIfNamed = false) {
+            const players = [];
+            for (let pos = 1; pos <= 4; pos++) {
+                const name = document.getElementById(`${prefix}-name-${pos}`).value.trim();
+                const cat1 = document.getElementById(`${prefix}-cat1-${pos}`).value;
+                const correct1 = parseInt(document.getElementById(`${prefix}-correct1-${pos}`).value, 10) || 0;
+                const cat2 = document.getElementById(`${prefix}-cat2-${pos}`).value;
+                const correct2 = parseInt(document.getElementById(`${prefix}-correct2-${pos}`).value, 10) || 0;
+
+                if (!onlyIfNamed || name.length > 0) {
+                    players.push({ name: name || `Spieler ${pos}`, pos, cat1, correct1, cat2, correct2 });
+                }
+            }
+            return players;
+        }
+
         // Handle Spieltag Form Submission
         function handleFormSubmit(e) {
             e.preventDefault();
 
             const teamScore = parseFloat(document.getElementById('team-total-score').value) || 0;
-
-            const matchPlayers = [];
-            for (let pos = 1; pos <= 4; pos++) {
-                const name = document.getElementById(`p-name-${pos}`).value.trim();
-                const cat1 = document.getElementById(`p-cat1-${pos}`).value;
-                const correct1 = parseInt(document.getElementById(`p-correct1-${pos}`).value) || 0;
-                
-                const cat2 = document.getElementById(`p-cat2-${pos}`).value;
-                const correct2 = parseInt(document.getElementById(`p-correct2-${pos}`).value) || 0;
-
-                matchPlayers.push({ name, pos, cat1, correct1, cat2, correct2 });
-            }
+            const matchPlayers = readPlayerSlots('p', false);
 
             appData.matches.push({
                 round: appData.matches.length + 1,
@@ -594,28 +710,57 @@
         function handleH2HSubmit(e) {
             e.preventDefault();
 
-            const ownScore = parseInt(document.getElementById('h2h-own-score').value, 10);
-            const oppScore = parseInt(document.getElementById('h2h-opp-score').value, 10);
+            let ownScoreRaw = document.getElementById('h2h-own-score').value.trim();
+            let oppScoreRaw = document.getElementById('h2h-opp-score').value.trim();
             const dateVal = document.getElementById('h2h-date').value.trim() || new Date().toLocaleDateString('de-DE');
             const noteVal = document.getElementById('h2h-note').value.trim();
 
-            if (isNaN(ownScore) || isNaN(oppScore)) return;
+            let ownPlayers = [];
+            let oppPlayers = [];
+
+            if (h2hLineupOpen) {
+                ownPlayers = readPlayerSlots('h2h-own', true);
+                oppPlayers = readPlayerSlots('h2h-opp', true);
+            }
+
+            // Falls Gesamtpunkte leer gelassen wurden, aber Einzelspieler erfasst sind, Summe berechnen
+            let ownScore = ownScoreRaw !== '' ? parseInt(ownScoreRaw, 10) : NaN;
+            let oppScore = oppScoreRaw !== '' ? parseInt(oppScoreRaw, 10) : NaN;
+
+            if (isNaN(ownScore) && ownPlayers.length > 0) {
+                ownScore = ownPlayers.reduce((sum, p) => sum + p.correct1 + p.correct2, 0);
+            }
+            if (isNaN(oppScore) && oppPlayers.length > 0) {
+                oppScore = oppPlayers.reduce((sum, p) => sum + p.correct1 + p.correct2, 0);
+            }
+
+            if (isNaN(ownScore) || isNaN(oppScore)) {
+                showToast("Bitte Punkte oder Aufstellungen eintragen");
+                return;
+            }
 
             if (!Array.isArray(appData.headToHead)) {
                 appData.headToHead = [];
             }
 
-            appData.headToHead.push({
+            const newEntry = {
                 date: dateVal,
                 ownScore: ownScore,
                 oppScore: oppScore,
                 note: noteVal
-            });
+            };
 
+            if (ownPlayers.length > 0) newEntry.ownPlayers = ownPlayers;
+            if (oppPlayers.length > 0) newEntry.oppPlayers = oppPlayers;
+
+            appData.headToHead.push(newEntry);
+
+            // Reset Form
             document.getElementById('h2h-own-score').value = '';
             document.getElementById('h2h-opp-score').value = '';
             document.getElementById('h2h-date').value = '';
             document.getElementById('h2h-note').value = '';
+            renderH2HLineupInputs();
 
             saveToStorage();
             renderAllAnalyses();
@@ -625,10 +770,17 @@
         function deleteH2HMatch(idx) {
             showConfirm("Begegnung löschen?", "Möchtest du dieses Direktduell wirklich entfernen?", function() {
                 appData.headToHead.splice(idx, 1);
+                expandedH2HDetails = {};
                 saveToStorage();
                 renderAllAnalyses();
                 showToast("Begegnung gelöscht");
             });
+        }
+
+        function toggleH2HDetailCard(idx) {
+            expandedH2HDetails[idx] = !expandedH2HDetails[idx];
+            renderHeadToHead();
+            if (window.lucide) lucide.createIcons();
         }
 
         function getH2HOutcomeMeta(ownScore, oppScore) {
@@ -652,6 +804,68 @@
             };
         }
 
+        // Liefert alle für das Gegner-Scouting relevanten Matches (reguläre Spieltage + optional Gegner-Daten aus H2H)
+        function getEffectiveOpponentMatches() {
+            const baseMatches = appData.matches.map(m => ({ ...m, source: 'league' }));
+            if (!appData.includeH2HInScouting || !Array.isArray(appData.headToHead)) {
+                return baseMatches;
+            }
+
+            const h2hMatches = appData.headToHead
+                .filter(d => Array.isArray(d.oppPlayers) && d.oppPlayers.length > 0)
+                .map((d, idx) => ({
+                    round: `H2H #${idx + 1}`,
+                    date: d.date || '',
+                    teamScore: d.oppScore,
+                    players: d.oppPlayers,
+                    source: 'h2h'
+                }));
+
+            return [...baseMatches, ...h2hMatches];
+        }
+
+        function renderLineupDetailColumn(title, players) {
+            if (!Array.isArray(players) || players.length === 0) {
+                return `
+                    <div class="bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 rounded-md p-2.5">
+                        <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">${title}</div>
+                        <p class="text-[11px] text-zinc-400">Keine Aufstellung hinterlegt.</p>
+                    </div>
+                `;
+            }
+
+            const sorted = players.slice().sort((a, b) => a.pos - b.pos);
+            const rowsHtml = sorted.map(p => {
+                const pts = (p.correct1 || 0) + (p.correct2 || 0);
+                return `
+                    <div class="py-1.5 first:pt-0 last:pb-0 text-[11px]">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                                <span class="text-zinc-400 mr-1">${p.pos}.</span>${p.name}
+                            </span>
+                            <span class="font-semibold text-zinc-700 dark:text-zinc-300 tabular-nums shrink-0">${pts}/4</span>
+                        </div>
+                        <div class="text-[10px] text-zinc-500 dark:text-zinc-400 mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 tabular-nums">
+                            <span>${p.cat1} (${p.correct1}/2)</span>
+                            <span>·</span>
+                            <span>${p.cat2} (${p.correct2}/2)</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 rounded-md p-2.5">
+                    <div class="text-[11px] font-semibold text-zinc-700 dark:text-zinc-300 pb-1.5 mb-1.5 border-b border-zinc-100 dark:border-zinc-800">
+                        ${title}
+                    </div>
+                    <div class="divide-y divide-zinc-100 dark:divide-zinc-800/70">
+                        ${rowsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
         function renderHeadToHead() {
             const list = Array.isArray(appData.headToHead) ? appData.headToHead : [];
             const countBadge = document.getElementById('h2h-count-badge');
@@ -660,8 +874,16 @@
             const kpiRecord = document.getElementById('stat-h2h-record');
             const kpiSub = document.getElementById('stat-h2h-sub');
             const avgComparison = document.getElementById('h2h-avg-comparison');
+            const mergeToggleRow = document.getElementById('h2h-merge-toggle-row');
 
             countBadge.innerText = `${list.length} ${list.length === 1 ? 'Duell' : 'Duelle'}`;
+
+            const hasAnyOppLineup = list.some(d => Array.isArray(d.oppPlayers) && d.oppPlayers.length > 0);
+            if (hasAnyOppLineup) {
+                mergeToggleRow.classList.remove('hidden');
+            } else {
+                mergeToggleRow.classList.add('hidden');
+            }
 
             // 1. Linke Spalte (Verwaltung)
             leftContainer.innerHTML = '';
@@ -671,15 +893,19 @@
                 list.slice().reverse().forEach((duel, idx) => {
                     const realIdx = list.length - idx - 1;
                     const meta = getH2HOutcomeMeta(duel.ownScore, duel.oppScore);
+                    const hasLineup = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
+                                      (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
+
                     const row = document.createElement('div');
                     row.className = "py-2 flex justify-between items-center gap-2";
                     row.innerHTML = `
                         <div class="min-w-0 flex items-center gap-2">
                             <span class="text-[10px] font-bold w-5 h-5 rounded flex items-center justify-center shrink-0 ${meta.badgeClass}">${meta.code}</span>
                             <div class="min-w-0">
-                                <div class="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                                    ${duel.ownScore} : ${duel.oppScore}
-                                    <span class="font-normal text-zinc-400 ml-1">${duel.date || ''}</span>
+                                <div class="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums flex items-center gap-1.5">
+                                    <span>${duel.ownScore} : ${duel.oppScore}</span>
+                                    <span class="font-normal text-zinc-400">${duel.date || ''}</span>
+                                    ${hasLineup ? '<span title="Aufstellung & Kategorien hinterlegt" class="text-[10px] px-1 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 font-normal">Kader</span>' : ''}
                                 </div>
                                 ${duel.note ? `<span class="text-[11px] text-zinc-500 block truncate">${duel.note}</span>` : ''}
                             </div>
@@ -718,7 +944,6 @@
             kpiRecord.innerText = `${wins}–${draws}–${losses}`;
             kpiSub.innerText = `Ø ${avgOwn} : ${avgOpp} Pkt`;
 
-            // Vergleich mit allgemeinem Gegner-Schnitt (falls Spieltage erfasst sind)
             const oppSeasonScores = appData.matches.map(m => m.teamScore || 0).filter(s => s > 0);
             if (oppSeasonScores.length > 0) {
                 const oppSeasonAvg = oppSeasonScores.reduce((a, b) => a + b, 0) / oppSeasonScores.length;
@@ -733,29 +958,56 @@
             dashContainer.innerHTML = '';
             const oppLabel = appData.opponentName && appData.opponentName !== 'Unbekannter Gegner' ? appData.opponentName : 'Gegner';
 
-            list.slice().reverse().forEach(duel => {
+            list.slice().reverse().forEach((duel, idx) => {
+                const realIdx = list.length - idx - 1;
                 const meta = getH2HOutcomeMeta(duel.ownScore, duel.oppScore);
                 const diff = duel.ownScore - duel.oppScore;
                 const diffBadge = diff > 0 ? `+${diff}` : `${diff}`;
+                const hasDetails = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
+                                   (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
+                const isExpanded = !!expandedH2HDetails[realIdx];
 
                 const item = document.createElement('div');
-                item.className = "bg-zinc-50/70 dark:bg-zinc-950/50 border border-zinc-200/80 dark:border-zinc-800 rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2";
+                item.className = "bg-zinc-50/70 dark:bg-zinc-950/50 border border-zinc-200/80 dark:border-zinc-800 rounded-lg px-3.5 py-2.5";
+
+                let detailsSection = '';
+                if (hasDetails && isExpanded) {
+                    detailsSection = `
+                        <div class="mt-2.5 pt-2.5 border-t border-zinc-200/80 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${renderLineupDetailColumn('AMP', duel.ownPlayers)}
+                            ${renderLineupDetailColumn(`${oppLabel}`, duel.oppPlayers)}
+                        </div>
+                    `;
+                }
+
                 item.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${meta.badgeClass}">
-                            ${meta.label} (${diffBadge})
-                        </span>
-                        <div class="min-w-0">
-                            <div class="text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">
-                                AMP vs. ${oppLabel}
-                                ${duel.note ? `<span class="text-zinc-400 font-normal">· ${duel.note}</span>` : ''}
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${meta.badgeClass}">
+                                ${meta.label} (${diffBadge})
+                            </span>
+                            <div class="min-w-0">
+                                <div class="text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                                    AMP vs. ${oppLabel}
+                                    ${duel.note ? `<span class="text-zinc-400 font-normal">· ${duel.note}</span>` : ''}
+                                </div>
+                                <div class="text-[11px] text-zinc-500">${duel.date || 'Ohne Datum'}</div>
                             </div>
-                            <div class="text-[11px] text-zinc-500">${duel.date || 'Ohne Datum'}</div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            ${hasDetails ? `
+                                <button type="button" onclick="toggleH2HDetailCard(${realIdx})"
+                                        class="text-[11px] font-medium px-2 py-1 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition flex items-center gap-1">
+                                    <span>Kader & Kategorien</span>
+                                    <i data-lucide="chevron-down" class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
+                                </button>
+                            ` : ''}
+                            <div class="text-sm font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                                ${duel.ownScore} : ${duel.oppScore}
+                            </div>
                         </div>
                     </div>
-                    <div class="text-sm font-bold text-zinc-900 dark:text-zinc-100 tabular-nums shrink-0">
-                        ${duel.ownScore} : ${duel.oppScore}
-                    </div>
+                    ${detailsSection}
                 `;
                 dashContainer.appendChild(item);
             });
@@ -808,6 +1060,7 @@
             showConfirm("Alle Daten löschen?", "Möchtest du wirklich alle erfassten Spieltage und Direktduelle unwiderruflich löschen?", function() {
                 appData.matches = [];
                 appData.headToHead = [];
+                expandedH2HDetails = {};
                 saveToStorage();
                 renderInputForm();
                 renderAllAnalyses();
@@ -829,7 +1082,8 @@
 
         // Team Score Statistics
         function renderTeamScoreOverview() {
-            const scores = appData.matches.map(m => m.teamScore || 0).filter(s => s > 0);
+            const effectiveMatches = getEffectiveOpponentMatches();
+            const scores = effectiveMatches.map(m => m.teamScore || 0).filter(s => s > 0);
             
             if (scores.length === 0) {
                 document.getElementById('stat-avg-score').innerText = '0.0';
@@ -850,12 +1104,21 @@
         // Category Analysis Grid (The 12 Categories)
         function renderCategoryGrid() {
             const container = document.getElementById('category-grid');
+            const hintEl = document.getElementById('scouting-source-hint');
             container.innerHTML = '';
+
+            const effectiveMatches = getEffectiveOpponentMatches();
+            const h2hIncludedCount = effectiveMatches.filter(m => m.source === 'h2h').length;
+            if (hintEl) {
+                hintEl.innerText = h2hIncludedCount > 0
+                    ? `inkl. ${h2hIncludedCount} ${h2hIncludedCount === 1 ? 'Direktduell' : 'Direktduelle'}`
+                    : '';
+            }
 
             const catStats = {};
             CATEGORIES.forEach(c => catStats[c] = { count: 0, correct: 0, total: 0, players: {} });
 
-            appData.matches.forEach(m => {
+            effectiveMatches.forEach(m => {
                 m.players.forEach(p => {
                     if (catStats[p.cat1]) {
                         catStats[p.cat1].count += 1;
@@ -938,11 +1201,13 @@
             const container = document.getElementById('position-analysis-grid');
             container.innerHTML = '';
 
+            const effectiveMatches = getEffectiveOpponentMatches();
+
             for (let pos = 1; pos <= 4; pos++) {
                 const playerCounts = {};
                 let totalPlayedInPos = 0;
 
-                appData.matches.forEach(m => {
+                effectiveMatches.forEach(m => {
                     const p = m.players.find(x => x.pos === pos);
                     if (p && p.name) {
                         playerCounts[p.name] = (playerCounts[p.name] || 0) + 1;
@@ -983,9 +1248,10 @@
             const container = document.getElementById('player-scout-container');
             container.innerHTML = '';
 
+            const effectiveMatches = getEffectiveOpponentMatches();
             const playerMap = {};
 
-            appData.matches.forEach(m => {
+            effectiveMatches.forEach(m => {
                 m.players.forEach(p => {
                     if (!p.name) return;
                     if (!playerMap[p.name]) {
@@ -1066,15 +1332,15 @@
             list.innerHTML = '';
 
             const h2hList = Array.isArray(appData.headToHead) ? appData.headToHead : [];
+            const effectiveMatches = getEffectiveOpponentMatches();
 
-            if (appData.matches.length === 0 && h2hList.length === 0) {
+            if (effectiveMatches.length === 0 && h2hList.length === 0) {
                 list.innerHTML = '<li>Trage mindestens 1–2 Spieltage ein, um erste Muster zu erkennen.</li>';
                 return;
             }
 
             const tips = [];
 
-            // H2H-Muster auswerten
             if (h2hList.length > 0) {
                 const wins = h2hList.filter(d => d.ownScore > d.oppScore).length;
                 const losses = h2hList.filter(d => d.ownScore < d.oppScore).length;
@@ -1083,10 +1349,10 @@
                 tips.push(`<strong>Direktvergleich (${h2hList.length} ${h2hList.length === 1 ? 'Spiel' : 'Spiele'}):</strong> ${wins} ${wins === 1 ? 'Sieg' : 'Siege'}, ${losses} ${losses === 1 ? 'Niederlage' : 'Niederlagen'} (Ø Punktedifferenz: ${diffText} Pkt).`);
             }
 
-            if (appData.matches.length > 0) {
+            if (effectiveMatches.length > 0) {
                 const catCounts = {};
                 CATEGORIES.forEach(c => catCounts[c] = 0);
-                appData.matches.forEach(m => m.players.forEach(p => {
+                effectiveMatches.forEach(m => m.players.forEach(p => {
                     catCounts[p.cat1]++;
                     catCounts[p.cat2]++;
                 }));
@@ -1098,7 +1364,7 @@
 
                 const catStats = {};
                 CATEGORIES.forEach(c => catStats[c] = { correct: 0, total: 0 });
-                appData.matches.forEach(m => m.players.forEach(p => {
+                effectiveMatches.forEach(m => m.players.forEach(p => {
                     catStats[p.cat1].correct += p.correct1;
                     catStats[p.cat1].total += 2;
                     catStats[p.cat2].correct += p.correct2;
@@ -1115,13 +1381,13 @@
                 }
 
                 const pos1Players = {};
-                appData.matches.forEach(m => {
+                effectiveMatches.forEach(m => {
                     const p = m.players.find(x => x.pos === 1);
                     if (p) pos1Players[p.name] = (pos1Players[p.name] || 0) + 1;
                 });
                 const topPos1 = Object.entries(pos1Players).sort((a,b) => b[1] - a[1])[0];
-                if (topPos1 && (topPos1[1] / appData.matches.length) >= 0.6) {
-                    tips.push(`<strong>Konstante Pos. 1:</strong> ${topPos1[0]} spielt zu ${Math.round((topPos1[1]/appData.matches.length)*100)}% auf Position 1.`);
+                if (topPos1 && (topPos1[1] / effectiveMatches.length) >= 0.6) {
+                    tips.push(`<strong>Konstante Pos. 1:</strong> ${topPos1[0]} spielt zu ${Math.round((topPos1[1]/effectiveMatches.length)*100)}% auf Position 1.`);
                 }
             }
 
@@ -1139,8 +1405,26 @@
         function loadDemoData() {
             appData = {
                 opponentName: 'Suedwestkurve',
+                includeH2HInScouting: true,
                 headToHead: [
-                    { date: 'HR 2025', ownScore: 51, oppScore: 48, note: 'Auswärts knapp gewonnen' },
+                    {
+                        date: 'HR 2025',
+                        ownScore: 26,
+                        oppScore: 24,
+                        note: 'Auswärts knapp gewonnen',
+                        ownPlayers: [
+                            { name: 'Max', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Wissenschaft', correct2: 2 },
+                            { name: 'Lisa', pos: 2, cat1: 'Literatur & Medien', correct1: 2, cat2: 'Film & Fernsehen', correct2: 1 },
+                            { name: 'Tom', pos: 3, cat1: 'Sport & Spiele', correct1: 2, cat2: 'Welt & Natur', correct2: 1 },
+                            { name: 'Sarah', pos: 4, cat1: 'Musik', correct1: 1, cat2: 'Kunst & Kultur', correct2: 2 }
+                        ],
+                        oppPlayers: [
+                            { name: 'Sebastian K.', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Politik & Wirtschaft', correct2: 2 },
+                            { name: 'René', pos: 2, cat1: 'Literatur & Medien', correct1: 1, cat2: 'Sport & Spiele', correct2: 2 },
+                            { name: 'Roland', pos: 3, cat1: 'Musik', correct1: 1, cat2: 'Film & Fernsehen', correct2: 1 },
+                            { name: 'Sebastian J.', pos: 4, cat1: 'Wissenschaft', correct1: 2, cat2: 'Bonus 1', correct2: 1 }
+                        ]
+                    },
                     { date: 'RR 2025', ownScore: 47, oppScore: 49, note: 'Bonus 2 entschieden' }
                 ],
                 matches: [
@@ -1175,6 +1459,7 @@
             };
             saveToStorage();
             document.getElementById('opponent-name-input').value = appData.opponentName;
+            document.getElementById('h2h-include-in-scouting').checked = false;
             renderInputForm();
             renderAllAnalyses();
             showToast("Beispieldaten geladen");
@@ -1208,8 +1493,10 @@
                             const imported = JSON.parse(event.target.result);
                             if (imported.matches) {
                                 appData = normalizeAppData(imported);
+                                expandedH2HDetails = {};
                                 saveToStorage();
                                 document.getElementById('opponent-name-input').value = appData.opponentName || '';
+                                document.getElementById('h2h-include-in-scouting').checked = appData.includeH2HInScouting;
                                 renderInputForm();
                                 renderAllAnalyses();
                                 showToast("Daten erfolgreich importiert");
