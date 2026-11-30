@@ -145,7 +145,7 @@
                         <span id="stat-record" class="text-xs text-slate-500 tabular-nums">(0-0-0)</span>
                     </div>
                     <div class="text-center text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        Punkte &amp; Bilanz
+                        Punkte & Bilanz
                     </div>
                     <div class="flex flex-wrap items-baseline justify-end gap-x-2 gap-y-0.5 text-right">
                         <span id="opp-stat-points" class="text-lg font-bold tabular-nums">0 Punkte</span>
@@ -197,7 +197,7 @@
 
             </div>
 
-            <!-- Gegneranalyse unten im selben Block -->
+            <!-- Gegneranalyse unten im selben Block (Kategorien + bisherige Aufeinandertreffen) -->
             <div id="next-opponent-scouting" class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/20 text-xs text-slate-500 dark:text-slate-400">
                 <span id="next-opponent-stats" class="font-mono tabular-nums">Lade Gegneranalyse...</span>
             </div>
@@ -347,6 +347,16 @@
             }))
         };
 
+        let expandedScoutingH2H = {};
+
+        function toggleScoutingH2HDetail(key) {
+            expandedScoutingH2H[key] = !expandedScoutingH2H[key];
+            const el = document.getElementById(key);
+            const icon = document.getElementById(`${key}-icon`);
+            if (el) el.classList.toggle('hidden', !expandedScoutingH2H[key]);
+            if (icon) icon.classList.toggle('rotate-180', !!expandedScoutingH2H[key]);
+        }
+
         function toggleTheme() {
             const isDark = document.documentElement.classList.toggle('dark');
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
@@ -386,7 +396,7 @@
         }
 
         function escapeAttr(str) {
-            return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+            return String(str || '').replace(/&/g, '&').replace(/"/g, '"');
         }
 
         function renderFormBadges(historySlice = [], teams = [], detailTargetId = '') {
@@ -427,7 +437,6 @@
             }).join('');
         }
 
-        // Einmalig global registrieren, damit Tippen auf jedes Badge funktioniert
         if (!window._formBadgeTapBound) {
             window._formBadgeTapBound = true;
             document.addEventListener('click', (e) => {
@@ -447,7 +456,6 @@
 
                 const isSameText = !box.classList.contains('hidden') && box.textContent === infoText;
 
-                // Andere Detail-Box schließen, damit immer nur eine Info-Zeile offen ist
                 document.querySelectorAll('#form-detail-our, #form-detail-opp').forEach(el => {
                     el.classList.add('hidden');
                     el.textContent = '';
@@ -460,7 +468,6 @@
             });
         }
 
-        // Tabelle exakt wie in Vorrunde2027.html berechnen
         function computeStandings(data, roundsOverride = null) {
             const teams = data.teams && data.teams.length ? data.teams : fallbackTeams;
             const rounds = roundsOverride !== null ? roundsOverride : (data.completedRounds || []);
@@ -647,7 +654,7 @@
                 }
             }
 
-            // 3. Mini-Tabelle (Top 6 + Amnesiophobie falls außerhalb der Top 6)
+            // 3. Mini-Tabelle
             const miniBody = document.getElementById('mini-table-body');
             miniBody.innerHTML = '';
 
@@ -777,7 +784,6 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // Mapping von Teamnamen/IDs auf mögliche Datei-Kürzel im Ordner data/
         const opponentScoutingKeys = {
             'amp': ['AMP', 'Amnesiophobie'],
             'amnesiophobie': ['AMP', 'Amnesiophobie'],
@@ -792,6 +798,151 @@
             'haute quizine': ['HQ', 'Haute Quizine'],
             'kopf-an-kopf quizzer': ['QMQ', 'Kopf-an-Kopf Quizzer']
         };
+
+        function getH2HOutcomeMeta(ownScore, oppScore) {
+            if (ownScore > oppScore) {
+                return {
+                    label: 'Sieg',
+                    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60'
+                };
+            } else if (ownScore < oppScore) {
+                return {
+                    label: 'Niederlage',
+                    badgeClass: 'bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-800/60'
+                };
+            }
+            return {
+                label: 'Remis',
+                badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800/60'
+            };
+        }
+
+        function renderH2HLineupCol(title, players) {
+            if (!Array.isArray(players) || players.length === 0) {
+                return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-md p-2">
+                        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">${title}</div>
+                        <p class="text-[11px] text-slate-400">Keine Aufstellung hinterlegt.</p>
+                    </div>
+                `;
+            }
+
+            const sorted = players.slice().sort((a, b) => a.pos - b.pos);
+            const rowsHtml = sorted.map(p => {
+                const pts = (Number(p.correct1) || 0) + (Number(p.correct2) || 0);
+                return `
+                    <div class="py-1 first:pt-0 last:pb-0 text-[11px]">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="font-medium text-slate-800 dark:text-slate-200 truncate">
+                                <span class="text-slate-400 mr-1">${p.pos}.</span>${p.name}
+                            </span>
+                            <span class="font-semibold text-slate-700 dark:text-slate-300 tabular-nums shrink-0">${pts}/4</span>
+                        </div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-x-1.5 tabular-nums">
+                            <span>${p.cat1} (${p.correct1 ?? 0}/2)</span>
+                            <span>·</span>
+                            <span>${p.cat2} (${p.correct2 ?? 0}/2)</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-md p-2">
+                    <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 pb-1 mb-1 border-b border-slate-100 dark:border-slate-800">
+                        ${title}
+                    </div>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                        ${rowsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderH2HSectionInScouting(headToHeadList, oppName) {
+            if (!Array.isArray(headToHeadList) || headToHeadList.length === 0) return '';
+
+            let wins = 0, draws = 0, losses = 0, sumOwn = 0, sumOpp = 0;
+            headToHeadList.forEach(d => {
+                const o = Number(d.ownScore) || 0;
+                const g = Number(d.oppScore) || 0;
+                sumOwn += o;
+                sumOpp += g;
+                if (o > g) wins++;
+                else if (o < g) losses++;
+                else draws++;
+            });
+
+            const avgOwn = (sumOwn / headToHeadList.length).toFixed(1);
+            const avgOpp = (sumOpp / headToHeadList.length).toFixed(1);
+
+            const itemsHtml = headToHeadList.slice().reverse().map((duel, revIdx) => {
+                const realIdx = headToHeadList.length - revIdx - 1;
+                const ownScore = Number(duel.ownScore) || 0;
+                const oppScore = Number(duel.oppScore) || 0;
+                const meta = getH2HOutcomeMeta(ownScore, oppScore);
+                const diff = ownScore - oppScore;
+                const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
+                const hasDetails = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
+                                   (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
+                const detailId = `scouting-h2h-${oppName.replace(/[^a-zA-Z0-9]/g, '')}-${realIdx}`;
+                const isExpanded = !!expandedScoutingH2H[detailId];
+
+                return `
+                    <div class="bg-white/80 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 rounded-lg px-3 py-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${meta.badgeClass}">
+                                    ${meta.label} (${diffStr})
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
+                                        Wir vs. ${oppName}
+                                        ${duel.note ? `<span class="text-slate-400 font-normal">· ${duel.note}</span>` : ''}
+                                    </div>
+                                    <div class="text-[11px] text-slate-500">${duel.date || 'Ohne Datum'}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${hasDetails ? `
+                                    <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleScoutingH2HDetail('${detailId}')"
+                                            class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition flex items-center gap-1">
+                                        <span>Kader & Kategorien</span>
+                                        <i data-lucide="chevron-down" id="${detailId}-icon" class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
+                                    </button>
+                                ` : ''}
+                                <div class="text-sm font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+                                    ${ownScore} : ${oppScore}
+                                </div>
+                            </div>
+                        </div>
+                        ${hasDetails ? `
+                            <div id="${detailId}" class="${isExpanded ? '' : 'hidden'} mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${renderH2HLineupCol('Eigene Aufstellung', duel.ownPlayers)}
+                                ${renderH2HLineupCol(`Aufstellung ${oppName}`, duel.oppPlayers)}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="mt-3.5 pt-3.5 border-t border-slate-200/80 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="swords" class="w-3 h-3"></i>
+                            <span>Bisherige Aufeinandertreffen (${wins}S–${draws}U–${losses}N)</span>
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+                            Ø ${avgOwn} : ${avgOpp} Pkt
+                        </span>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        }
 
         async function loadOpponentCategoryScouting(oppTeam) {
             const ALL_CATEGORIES = [
@@ -852,7 +1003,6 @@
 
             const stats = new Map();
 
-            // Alle möglichen Kategorien mit 0 initialisieren, damit auch nie gewählte erfasst werden
             for (const cat of ALL_CATEGORIES) {
                 stats.set(cat, { count: 0, players: new Map(), correct: 0 });
             }
@@ -893,7 +1043,6 @@
                 return a[0].localeCompare(b[0], 'de');
             });
 
-            // Immer die 3 häufigsten und die 3 seltensten Kategorien auswählen
             const mostCommon = sorted.slice(0, 3);
             const leastCommon = [...sorted]
                 .sort((a, b) => {
@@ -924,39 +1073,44 @@
                 `;
             }).join('');
 
+            const h2hHtml = renderH2HSectionInScouting(data.headToHead, oppTeam.name);
+
             container.innerHTML = `
-                <a href="${detailHref}" class="block group rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/40 -mx-2 px-2 py-1 transition" title="Vollständige Gegneranalyse für ${oppTeam.name} öffnen">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                    Häufigste Kategorien (Top 3)
-                                </span>
-                                <span class="inline-flex sm:hidden items-center gap-1 text-[11px] font-medium text-sky-600 dark:text-sky-400">
-                                    <span>Details</span>
-                                    <i data-lucide="arrow-up-right" class="w-3 h-3 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
-                                </span>
+                <div class="space-y-1">
+                    <a href="${detailHref}" class="block group rounded-lg hover:bg-slate-100/70 dark:hover:bg-slate-800/40 -mx-2 px-2 py-1 transition" title="Vollständige Gegneranalyse für ${oppTeam.name} öffnen">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                        Häufigste Kategorien (Top 3)
+                                    </span>
+                                    <span class="inline-flex sm:hidden items-center gap-1 text-[11px] font-medium text-sky-600 dark:text-sky-400">
+                                        <span>Details</span>
+                                        <i data-lucide="arrow-up-right" class="w-3 h-3 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                                    </span>
+                                </div>
+                                <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                                    ${renderRows(mostCommon)}
+                                </div>
                             </div>
-                            <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
-                                ${renderRows(mostCommon)}
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                        Seltenste Kategorien (Top 3)
+                                    </span>
+                                    <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-sky-600 dark:text-sky-400">
+                                        <span>Details</span>
+                                        <i data-lucide="arrow-up-right" class="w-3 h-3 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
+                                    </span>
+                                </div>
+                                <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                                    ${renderRows(leastCommon)}
+                                </div>
                             </div>
                         </div>
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                                    Seltenste Kategorien (Top 3)
-                                </span>
-                                <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-sky-600 dark:text-sky-400">
-                                    <span>Details</span>
-                                    <i data-lucide="arrow-up-right" class="w-3 h-3 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition"></i>
-                                </span>
-                            </div>
-                            <div class="divide-y divide-slate-100 dark:divide-slate-800/60">
-                                ${renderRows(leastCommon)}
-                            </div>
-                        </div>
-                    </div>
-                </a>
+                    </a>
+                    ${h2hHtml}
+                </div>
             `;
             if (window.lucide) lucide.createIcons();
         }
