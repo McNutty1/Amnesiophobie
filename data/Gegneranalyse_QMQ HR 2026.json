@@ -313,5 +313,19 @@
         }
       ]
     }
+  ],
+  "headToHead": [
+    {
+      "date": "S2 - Sebastian/Fabian/Marc/Lars",
+      "ownScore": 27,
+      "oppScore": 39,
+      "note": "Jörn/Frauke/Wiebke/Sebastian M."
+    },
+    {
+      "date": "S2024 - Niklas/Johanna/Leonard/Henning",
+      "ownScore": 43,
+      "oppScore": 40,
+      "note": "Peter/Frauke/Ben/Jörn"
+    }
   ]
 }
