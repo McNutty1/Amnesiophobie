@@ -316,16 +316,153 @@
   ],
   "headToHead": [
     {
-      "date": "S2 - Sebastian/Fabian/Marc/Lars",
+      "date": "S2 Placement Week 1",
       "ownScore": 27,
       "oppScore": 39,
-      "note": "Jörn/Frauke/Wiebke/Sebastian M."
+      "note": "",
+      "ownPlayers": [
+        {
+          "name": "Sebastian",
+          "pos": 1,
+          "cat1": "Geschichte",
+          "correct1": 1,
+          "cat2": "Bonus 2",
+          "correct2": 0
+        },
+        {
+          "name": "Fabian",
+          "pos": 2,
+          "cat1": "Sport & Spiele",
+          "correct1": 1,
+          "cat2": "Sport & Spiele",
+          "correct2": 1
+        },
+        {
+          "name": "Marc",
+          "pos": 3,
+          "cat1": "Welt & Natur",
+          "correct1": 0,
+          "cat2": "Musik",
+          "correct2": 0
+        },
+        {
+          "name": "Lars",
+          "pos": 4,
+          "cat1": "Literatur & Medien",
+          "correct1": 1,
+          "cat2": "Kunst & Kultur",
+          "correct2": 1
+        }
+      ],
+      "oppPlayers": [
+        {
+          "name": "Jörn",
+          "pos": 1,
+          "cat1": "Bonus 2",
+          "correct1": 1,
+          "cat2": "Politik & Wirtschaft",
+          "correct2": 1
+        },
+        {
+          "name": "Frauke",
+          "pos": 2,
+          "cat1": "Film & Fernsehen",
+          "correct1": 1,
+          "cat2": "Lifestyle & Technik",
+          "correct2": 2
+        },
+        {
+          "name": "Wiebke",
+          "pos": 3,
+          "cat1": "Musik",
+          "correct1": 0,
+          "cat2": "Wissenschaft",
+          "correct2": 0
+        },
+        {
+          "name": "Sebastian M.",
+          "pos": 4,
+          "cat1": "Kunst & Kultur",
+          "correct1": 0,
+          "cat2": "Film & Fernsehen",
+          "correct2": 1
+        }
+      ]
     },
     {
-      "date": "S2024 - Niklas/Johanna/Leonard/Henning",
+      "date": "S2024 - Week 8",
       "ownScore": 43,
       "oppScore": 40,
-      "note": "Peter/Frauke/Ben/Jörn"
+      "note": "",
+      "ownPlayers": [
+        {
+          "name": "Niklas",
+          "pos": 1,
+          "cat1": "Film & Fernsehen",
+          "correct1": 1,
+          "cat2": "Film & Fernsehen",
+          "correct2": 1
+        },
+        {
+          "name": "Johanna",
+          "pos": 2,
+          "cat1": "Wissenschaft",
+          "correct1": 0,
+          "cat2": "Wissenschaft",
+          "correct2": 1
+        },
+        {
+          "name": "Leo",
+          "pos": 3,
+          "cat1": "Kunst & Kultur",
+          "correct1": 2,
+          "cat2": "Kunst & Kultur",
+          "correct2": 2
+        },
+        {
+          "name": "Henning",
+          "pos": 4,
+          "cat1": "Sport & Spiele",
+          "correct1": 1,
+          "cat2": "Bonus 2",
+          "correct2": 0
+        }
+      ],
+      "oppPlayers": [
+        {
+          "name": "Peter",
+          "pos": 1,
+          "cat1": "Geschichte",
+          "correct1": 1,
+          "cat2": "Literatur & Medien",
+          "correct2": 1
+        },
+        {
+          "name": "Frauke",
+          "pos": 2,
+          "cat1": "Musik",
+          "correct1": 0,
+          "cat2": "Lifestyle & Technik",
+          "correct2": 2
+        },
+        {
+          "name": "Benjamin",
+          "pos": 3,
+          "cat1": "Lifestyle & Technik",
+          "correct1": 2,
+          "cat2": "Bonus 1",
+          "correct2": 2
+        },
+        {
+          "name": "Jörn",
+          "pos": 4,
+          "cat1": "Politik & Wirtschaft",
+          "correct1": 2,
+          "cat2": "Politik & Wirtschaft",
+          "correct2": 0
+        }
+      ]
     }
-  ]
+  ],
+  "includeH2HInScouting": false
 }
