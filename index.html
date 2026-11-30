@@ -897,7 +897,7 @@
                                 </span>
                                 <div class="min-w-0">
                                     <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
-                                        Wir vs. ${oppName}
+                                        AMP vs. ${oppName}
                                         ${duel.note ? `<span class="text-slate-400 font-normal">· ${duel.note}</span>` : ''}
                                     </div>
                                     <div class="text-[11px] text-slate-500">${duel.date || 'Ohne Datum'}</div>
@@ -907,7 +907,7 @@
                                 ${hasDetails ? `
                                     <button type="button" onclick="event.preventDefault(); event.stopPropagation(); toggleScoutingH2HDetail('${detailId}')"
                                             class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition flex items-center gap-1">
-                                        <span>Kader & Kategorien</span>
+                                        <span>Kader</span>
                                         <i data-lucide="chevron-down" id="${detailId}-icon" class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
                                     </button>
                                 ` : ''}
@@ -918,8 +918,8 @@
                         </div>
                         ${hasDetails ? `
                             <div id="${detailId}" class="${isExpanded ? '' : 'hidden'} mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                ${renderH2HLineupCol('Eigene Aufstellung', duel.ownPlayers)}
-                                ${renderH2HLineupCol(`Aufstellung ${oppName}`, duel.oppPlayers)}
+                                ${renderH2HLineupCol('Amnesiophobie', duel.ownPlayers)}
+                                ${renderH2HLineupCol(`${oppName}`, duel.oppPlayers)}
                             </div>
                         ` : ''}
                     </div>
@@ -931,7 +931,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                             <i data-lucide="swords" class="w-3 h-3"></i>
-                            <span>Bisherige Aufeinandertreffen (${wins}S–${draws}U–${losses}N)</span>
+                            <span>Letzte Begegnungen (${wins}–${draws}–${losses})</span>
                         </span>
                         <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                             Ø ${avgOwn} : ${avgOpp} Pkt
