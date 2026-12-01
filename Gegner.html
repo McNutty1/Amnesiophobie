@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html lang="de" class="min-h-full">
+<html lang="de" class="min-h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Liga - Gegner-Analyse</title>
-					   
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">			   	
-	
+    <title>DQV Online-Liga 2027 — Gegner-Analyse</title>
+
     <!-- Theme Script -->
     <script>
         if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
@@ -18,33 +14,35 @@
         }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="JS/shared.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    colors: {
+                        brand: {
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
                     }
                 }
             }
         }
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="JS/shared.js" onerror="console.info('JS/shared.js optional nicht geladen')"></script>
     <style>
-        body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.4); border-radius: 3px; }
-        .dark ::-webkit-scrollbar-thumb { background: rgba(63, 63, 70, 0.7); }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 3px; }
+        .dark ::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.6); }
     </style>
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">	
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 </head>
-<body class="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-slate-100 dark:selection:text-slate-900">
+<body class="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
 
-    <!-- Header -->
+    <!-- Header (angeglichen an index.html) -->
     <header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap justify-between items-center gap-y-2 gap-x-3">
             <!-- Links: Titel -->
@@ -52,13 +50,15 @@
                 <div class="p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg border border-slate-200 dark:border-slate-700 shrink-0">
                     <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
                 </div>
-                <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                    Gegner-Analyse
-                </h1>
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
+                        Gegner-Analyse
+                    </h1>
+                </div>
             </div>
 
             <!-- Gegner-Auswahl -->
-            <div class="order-3 sm:order-1 w-full sm:w-auto sm:ml-auto flex items-center bg-slate-100 dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 sm:min-w-[190px]">
+            <div class="order-3 sm:order-1 w-full sm:w-auto sm:ml-auto flex items-center bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 sm:min-w-[200px]">
                 <i data-lucide="folder-git-2" class="w-3.5 h-3.5 text-slate-500 mr-2 shrink-0"></i>
                 <select id="github-dropdown" onchange="loadOpponentFromGithub(this.value)" class="bg-transparent text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none cursor-pointer pr-1 w-full">
                     <option value="">-- Gegner laden --</option>
@@ -68,14 +68,24 @@
                 </button>
             </div>
 
-            <!-- Rechts: Theme & Menü -->
-            <div class="flex items-center gap-1.5 shrink-0 sm:order-2">
-                <div class="h-4 w-px bg-slate-200 dark:bg-slate-800 mr-1 hidden sm:block"></div>
-                <button onclick="toggleTheme()" class="p-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 transition" title="Design wechseln">
-                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <!-- Rechts: Navigation, Theme & Menü -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:order-2">
+                <nav class="hidden md:flex items-center gap-1 mr-1">
+                    <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1">
+                        <span>Dashboard</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400"></i>
+                    </a>
+                    <a href="Vorrunde2027.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1">
+                        <span>Vorrunde</span>
+                        <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400"></i>
+                    </a>
+                </nav>
+
+                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition" title="Design wechseln" aria-label="Design wechseln">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
                 </button>
-                <button onclick="toggleMenu(true)" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5" aria-label="Menü öffnen">
+                <button onclick="if(typeof toggleMenu === 'function') toggleMenu(true)" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5" aria-label="Menü öffnen">
                     <i data-lucide="menu" class="w-4 h-4"></i>
                     <span class="text-xs font-medium hidden sm:inline">Menü</span>
                 </button>
@@ -86,63 +96,63 @@
     <div id="site-drawer"></div>
 
     <!-- Main Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- LEFT COLUMN: Input Form & Match Entry (5 cols) -->
-        <div class="lg:col-span-5 flex flex-col gap-6 order-2">
+        <div class="lg:col-span-5 flex flex-col gap-6 order-2 lg:order-1">
 
             <!-- Team Name & Settings Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
                 <div class="flex justify-between items-center mb-2.5">
-                    <label for="opponent-name-input" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <label for="opponent-name-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Gegnerisches Team
                     </label>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" id="matches-count-badge">0 Spieltage</span>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="matches-count-badge">0 Spieltage</span>
                 </div>
-                <input type="text" id="opponent-name-input" placeholder="Teamname oder Kürzel (z. B. SWK)" 
+                <input type="text" id="opponent-name-input" placeholder="Teamname oder Kürzel (z. B. SWK)"
                        onchange="updateOpponentName(this.value)"
-                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100 focus:border-transparent transition">
+                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
             </div>
 
             <!-- New Spieltag Entry Form -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
-                    <h2 class="font-semibold text-sm text-slate-900 dark:text-slate-100">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
+                    <h2 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300">
                         Spieltag erfassen
                     </h2>
-                    <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums" id="form-match-label">Spieltag #1</span>
+                    <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 tabular-nums" id="form-match-label">Spieltag #1</span>
                 </div>
 
                 <form id="match-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4">
 
                     <!-- Gesamtpunktzahl Feld -->
-                    <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex items-center justify-between gap-4">
+                    <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex items-center justify-between gap-4">
                         <div>
                             <label for="team-total-score" class="text-xs font-semibold text-slate-900 dark:text-slate-100 block">Team-Gesamtpunkte</label>
                             <span class="text-[11px] text-slate-500 dark:text-slate-400">Erzielte Punkte an diesem Spieltag</span>
                         </div>
                         <input type="number" id="team-total-score" step="1" min="0" placeholder="0" required
-                               class="w-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-center font-semibold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100">
+                               class="w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
-                    
+
                     <!-- Player Slots (Pos 1 to 4) -->
                     <div class="space-y-3" id="player-inputs-container">
                         <!-- JS injects 4 player rows -->
                     </div>
 
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-semibold text-xs transition flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
                         <i data-lucide="plus" class="w-4 h-4"></i> Spieltag speichern
                     </button>
                 </form>
             </div>
 
             <!-- Head-to-Head (Direktduelle) Entry & List Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-900/50">
-                    <h2 class="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
+                    <h2 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300 flex items-center gap-2">
                         Direktduell erfassen
                     </h2>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 tabular-nums" id="h2h-count-badge">0 Duelle</span>
+                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="h2h-count-badge">0 Duelle</span>
                 </div>
 
                 <form id="h2h-form" onsubmit="handleH2HSubmit(event)" class="p-5 space-y-3.5 border-b border-slate-200 dark:border-slate-800">
@@ -150,35 +160,35 @@
                         <div>
                             <label for="h2h-own-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Eigene Punkte</label>
                             <input type="number" id="h2h-own-score" step="1" min="0" placeholder="0"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-semibold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100">
+                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                         <div>
                             <label for="h2h-opp-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Punkte Gegner</label>
                             <input type="number" id="h2h-opp-score" step="1" min="0" placeholder="0"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-semibold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-slate-100">
+                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="h2h-date" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Saison</label>
-                            <input type="text" id="h2h-date" placeholder=""
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-slate-900 dark:focus:ring-slate-100">
+                            <label for="h2h-date" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Saison / Datum</label>
+                            <input type="text" id="h2h-date" placeholder="z. B. HR 2026"
+                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
                         </div>
                         <div>
                             <label for="h2h-note" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Notiz</label>
-                            <input type="text" id="h2h-note" placeholder=""
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-slate-900 dark:focus:ring-slate-100">
+                            <input type="text" id="h2h-note" placeholder="optional"
+                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
                         </div>
                     </div>
 
                     <!-- Toggle für optionale Aufstellungs- & Kategorie-Erfassung -->
                     <div class="pt-1">
                         <button type="button" onclick="toggleH2HLineupSection()" id="h2h-lineup-toggle-btn"
-                                class="w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
+                                class="w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-700 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
                             <span class="flex items-center gap-1.5">
                                 <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500"></i>
-                                Aufstellung
+                                Aufstellung &amp; Kategorien
                             </span>
                             <i data-lucide="chevron-down" id="h2h-lineup-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
                         </button>
@@ -189,8 +199,8 @@
                         <!-- Team Switcher Tabs -->
                         <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium">
                             <button type="button" id="h2h-tab-own" onclick="switchH2HLineupTab('own')"
-                                    class="py-1.5 px-2 rounded-md bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-2xs transition">
-                                AMP
+                                    class="py-1.5 px-2 rounded-md bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-semibold shadow-2xs transition">
+                                Amnesiophobie
                             </button>
                             <button type="button" id="h2h-tab-opp" onclick="switchH2HLineupTab('opp')"
                                     class="py-1.5 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
@@ -205,15 +215,15 @@
                         <div id="h2h-opp-players-container" class="space-y-2.5 hidden"></div>
                     </div>
 
-                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-semibold text-xs transition flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Begegnung hinzufügen
                     </button>
                 </form>
 
                 <!-- H2H History List (Left Column management) -->
                 <div class="p-5">
-                    <div class="flex items-center justify-between mb-2 order-1">
-                        <span class="font-semibold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Erfasste Begegnungen
                         </span>
                     </div>
@@ -224,9 +234,9 @@
             </div>
 
             <!-- Match History List -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
                 <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Erfasste Spieltage
                     </h3>
                     <button onclick="clearAllData()" class="text-xs text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition">
@@ -241,99 +251,106 @@
         </div>
 
         <!-- RIGHT COLUMN: Analysis Dashboards & Insights (7 cols) -->
-        <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="lg:col-span-7 flex flex-col gap-6 order-1 lg:order-2">
 
             <!-- Team Performance & H2H KPI Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Schnitt / Spieltag</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1 tabular-nums" id="stat-avg-score">0.0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Punkte Ø</div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Schnitt / Spieltag</div>
+                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-avg-score">0.0</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Punkte Ø</div>
                 </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Bestleistung</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1 tabular-nums" id="stat-max-score">0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Punkte Max</div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bestleistung</div>
+                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-max-score">0</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Punkte Max</div>
                 </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Gesamtpunkte</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1 tabular-nums" id="stat-total-score">0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5">Kumuliert</div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gesamtpunkte</div>
+                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-total-score">0</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Kumuliert</div>
                 </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-                    <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Direktbilanz</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 mt-1 tabular-nums" id="stat-h2h-record">0–0–0</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5 truncate" id="stat-h2h-sub">S – U – N</div>
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Direktbilanz</div>
+                    <div class="text-2xl font-bold tracking-tight text-sky-600 dark:text-sky-400 mt-1 tabular-nums" id="stat-h2h-record">0–0–0</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5 truncate tabular-nums" id="stat-h2h-sub">S – U – N</div>
                 </div>
             </div>
 
-            <!-- Head-to-Head Dashboard Section -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5" id="h2h-dashboard-card">
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100 flex items-center gap-2">
-						Letzte Begegnungen
-                    </h3>
-                    <div id="h2h-avg-comparison" class="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+            <!-- Head-to-Head Dashboard Section (Design angeglichen an index.html) -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm" id="h2h-dashboard-card">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                            Letzte Begegnungen
+                        </h3>
+                        <span id="h2h-record-pill" class="hidden inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums"></span>
+                    </div>
+                    <div id="h2h-avg-comparison" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
                         <!-- Ø Vergleich wird per JS eingefügt -->
                     </div>
                 </div>
 
-                <!-- Option: Gegner-Daten aus H2H in Gesamt-Scouting einbeziehen -->
-                <div id="h2h-merge-toggle-row" class="hidden mb-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                    <label for="h2h-include-in-scouting" class="text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer select-none">
-                        Daten aus Direktduellen in die Gesamt-Analyse einbeziehen
-                    </label>
-                    <input type="checkbox" id="h2h-include-in-scouting" checked onchange="toggleH2HScoutingMerge(this.checked)"
-                           class="rounded border-slate-300 dark:border-slate-700 text-slate-900 focus:ring-slate-900 cursor-pointer">
-                </div>
+                <div class="p-5">
+                    <!-- Option: Gegner-Daten aus H2H in Gesamt-Scouting einbeziehen -->
+                    <div id="h2h-merge-toggle-row" class="hidden mb-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+                        <label for="h2h-include-in-scouting" class="text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+                            Daten aus Direktduellen in die Gesamt-Analyse einbeziehen
+                        </label>
+                        <input type="checkbox" id="h2h-include-in-scouting" checked onchange="toggleH2HScoutingMerge(this.checked)"
+                               class="rounded border-slate-300 dark:border-slate-700 text-sky-600 focus:ring-sky-500 cursor-pointer">
+                    </div>
 
-                <div id="h2h-dashboard-list" class="space-y-2.5">
-                    <p class="text-xs text-slate-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>
+                    <div id="h2h-dashboard-list" class="space-y-2">
+                        <p class="text-xs text-slate-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>
+                    </div>
                 </div>
             </div>
 
             <!-- Category Overview Heatmap (The 12 Categories) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-                <div class="flex justify-between items-baseline mb-4">
-                    <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                         Kategorie-Analyse
                     </h3>
-                    <span id="scouting-source-hint" class="text-[11px] text-slate-400"></span>
+                    <span id="scouting-source-hint" class="text-[11px] font-mono text-slate-400"></span>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="category-grid">
-                    <!-- 12 categories grid injected via JS -->
+                <div class="p-5">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="category-grid">
+                        <!-- 12 categories grid injected via JS -->
+                    </div>
                 </div>
             </div>
 
             <!-- Setzlisten & Positionen Grid (Pos 1-4 Analysis) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-                <div class="flex justify-between items-baseline mb-4">
-                    <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                         Positionen-Verteilung
                     </h3>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="position-analysis-grid">
+                <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3" id="position-analysis-grid">
                     <!-- Position 1 to 4 cards -->
                 </div>
             </div>
 
             <!-- Player Individual Scouting Cards -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-                <div class="flex justify-between items-baseline mb-4">
-                    <h3 class="font-semibold text-sm text-slate-900 dark:text-slate-100">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                         Einzelspieler
                     </h3>
                 </div>
-                <div class="divide-y divide-slate-100 dark:divide-slate-800/80" id="player-scout-container">
+                <div class="p-5 divide-y divide-slate-100 dark:divide-slate-800/80" id="player-scout-container">
                     <!-- Individual players summary -->
                 </div>
             </div>
 
             <!-- Tactical Recommendations Banner -->
-            <div class="bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-                <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-2">
-                    <i data-lucide="info" class="w-3.5 h-3.5"></i> Auffälligkeiten & Muster
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+                <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-2">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-sky-500"></i> Auffälligkeiten &amp; Muster
                 </h3>
                 <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc list-inside" id="tactical-tips-list">
                     <li>Trage mindestens 1–2 Spieltage ein, um erste Muster zu erkennen.</li>
@@ -359,6 +376,10 @@
         </div>
     </div>
 
+    <footer>
+        <div id="site-footer"></div>
+    </footer>
+
     <script>
         // --- GITHUB CONFIGURATION ---
         const GITHUB_USER = "McNutty1";
@@ -367,8 +388,8 @@
         const GITHUB_FOLDER = "data";
 
         const CATEGORIES = [
-            'Geschichte', 'Politik & Wirtschaft', 'Kunst & Kultur', 'Literatur & Medien', 
-            'Film & Fernsehen', 'Musik', 'Sport & Spiele', 'Lifestyle & Technik', 
+            'Geschichte', 'Politik & Wirtschaft', 'Kunst & Kultur', 'Literatur & Medien',
+            'Film & Fernsehen', 'Musik', 'Sport & Spiele', 'Lifestyle & Technik',
             'Welt & Natur', 'Wissenschaft', 'Bonus 1', 'Bonus 2'
         ];
 
@@ -518,14 +539,14 @@
                     await loadOpponentFromGithub(matchedUrl);
                 } else if (preselectCode) {
                     const fallbackFile = encodeURIComponent(`Gegneranalyse_${preselectCode} HR 2026.json`);
-                    await loadOpponentFromGithub(`data/${fallbackFile}`);
+                    await loadOpponentFromGithub(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/refs/heads/${GITHUB_BRANCH}/${GITHUB_FOLDER}/${fallbackFile}`);
                 }
             } catch (err) {
                 console.error("GitHub API Fehler:", err);
                 dropdown.innerHTML = '<option value="">GitHub nicht erreichbar</option>';
                 if (preselectCode) {
                     const fallbackFile = encodeURIComponent(`Gegneranalyse_${preselectCode} HR 2026.json`);
-                    await loadOpponentFromGithub(`data/${fallbackFile}`);
+                    await loadOpponentFromGithub(`https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/refs/heads/${GITHUB_BRANCH}/${GITHUB_FOLDER}/${fallbackFile}`);
                 }
             }
         }
@@ -547,7 +568,7 @@
                     renderInputForm();
                     renderH2HLineupInputs();
                     renderAllAnalyses();
-                    showToast(`Daten für ${appData.opponentName} geladen`);																			
+                    showToast(`Daten für ${appData.opponentName} geladen`);
                 } else {
                     showToast("Ungültiges JSON-Format");
                 }
@@ -556,7 +577,7 @@
             }
         }
 
-        // Helper: Baut eine 4-Spieler-Eingabemaske für ein Präfix ('p' für Spieltag, 'h2h-own' / 'h2h-opp' für Direktduell)
+        // Helper: Baut eine 4-Spieler-Eingabemaske
         function buildPlayerSlotInputs(container, prefix, isRequired) {
             container.innerHTML = '';
             const reqAttr = isRequired ? 'required' : '';
@@ -568,20 +589,20 @@
                 div.className = "p-2.5 bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-lg space-y-2";
                 div.innerHTML = `
                     <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-800">
-                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pos. ${pos}</span>
+                        <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">Pos. ${pos}</span>
                         <input type="text" id="${prefix}-name-${pos}" placeholder="Spielername" ${reqAttr}
-                               class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2.5 py-1 text-xs font-medium text-slate-900 dark:text-slate-100 w-44 sm:w-48 focus:outline-none focus:ring-1 focus:ring-slate-900 dark:focus:ring-slate-100">
+                               class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2.5 py-1 text-xs font-medium text-slate-900 dark:text-slate-100 w-44 sm:w-48 focus:outline-none focus:ring-1 focus:ring-sky-500">
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
                         <!-- Kategorie 1 -->
                         <div class="space-y-1">
-                            <select id="${prefix}-cat1-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 dark:focus:ring-slate-100">
+                            <select id="${prefix}-cat1-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500">
                                 ${catOptions}
                             </select>
                             <div class="flex items-center justify-between text-[11px] text-slate-500 px-0.5">
                                 <span>Punkte:</span>
-                                <div class="flex items-center gap-1 tabular-nums">
+                                <div class="flex items-center gap-1 font-mono tabular-nums">
                                     <input type="number" id="${prefix}-correct1-${pos}" min="0" max="2" value="2" ${reqAttr}
                                            class="w-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-1 py-0.5 text-center text-xs font-semibold text-slate-900 dark:text-slate-100">
                                     <span>/ 2</span>
@@ -591,12 +612,12 @@
 
                         <!-- Kategorie 2 -->
                         <div class="space-y-1">
-                            <select id="${prefix}-cat2-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 dark:focus:ring-slate-100">
+                            <select id="${prefix}-cat2-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500">
                                 ${catOptions}
                             </select>
                             <div class="flex items-center justify-between text-[11px] text-slate-500 px-0.5">
                                 <span>Punkte:</span>
-                                <div class="flex items-center gap-1 tabular-nums">
+                                <div class="flex items-center gap-1 font-mono tabular-nums">
                                     <input type="number" id="${prefix}-correct2-${pos}" min="0" max="2" value="2" ${reqAttr}
                                            class="w-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded px-1 py-0.5 text-center text-xs font-semibold text-slate-900 dark:text-slate-100">
                                     <span>/ 2</span>
@@ -650,7 +671,7 @@
             const ownContainer = document.getElementById('h2h-own-players-container');
             const oppContainer = document.getElementById('h2h-opp-players-container');
 
-            const activeClasses = ['bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-slate-100', 'shadow-2xs'];
+            const activeClasses = ['bg-white', 'dark:bg-slate-800', 'text-sky-700', 'dark:text-sky-300', 'font-semibold', 'shadow-2xs'];
             const inactiveClasses = ['text-slate-500', 'dark:text-slate-400'];
 
             if (side === 'own') {
@@ -696,7 +717,7 @@
             appData.matches.push({
                 round: appData.matches.length + 1,
                 date: new Date().toLocaleDateString('de-DE'),
-                teamScore: teamScore,									 
+                teamScore: teamScore,
                 players: matchPlayers
             });
 
@@ -723,7 +744,6 @@
                 oppPlayers = readPlayerSlots('h2h-opp', true);
             }
 
-            // Falls Gesamtpunkte leer gelassen wurden, aber Einzelspieler erfasst sind, Summe berechnen
             let ownScore = ownScoreRaw !== '' ? parseInt(ownScoreRaw, 10) : NaN;
             let oppScore = oppScoreRaw !== '' ? parseInt(oppScoreRaw, 10) : NaN;
 
@@ -755,7 +775,6 @@
 
             appData.headToHead.push(newEntry);
 
-            // Reset Form
             document.getElementById('h2h-own-score').value = '';
             document.getElementById('h2h-opp-score').value = '';
             document.getElementById('h2h-date').value = '';
@@ -788,23 +807,25 @@
                 return {
                     code: 'S',
                     label: 'Sieg',
-                    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60'
+                    badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+                    scoreClass: 'text-emerald-600 dark:text-emerald-400'
                 };
             } else if (ownScore < oppScore) {
                 return {
                     code: 'N',
                     label: 'Niederlage',
-                    badgeClass: 'bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-800/60'
+                    badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-400',
+                    scoreClass: 'text-rose-600 dark:text-rose-400'
                 };
             }
             return {
                 code: 'U',
                 label: 'Remis',
-                badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800/60'
+                badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+                scoreClass: 'text-amber-600 dark:text-amber-400'
             };
         }
 
-        // Liefert alle für das Gegner-Scouting relevanten Matches (reguläre Spieltage + optional Gegner-Daten aus H2H)
         function getEffectiveOpponentMatches() {
             const baseMatches = appData.matches.map(m => ({ ...m, source: 'league' }));
             if (!appData.includeH2HInScouting || !Array.isArray(appData.headToHead)) {
@@ -824,42 +845,56 @@
             return [...baseMatches, ...h2hMatches];
         }
 
-        function renderLineupDetailColumn(title, players) {
+        // Kader-Spalte im identischen Stil wie index.html
+        function renderLineupDetailColumn(title, players, isOwnTeam = false) {
             if (!Array.isArray(players) || players.length === 0) {
                 return `
-                    <div class="bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-md p-2.5">
-                        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">${title}</div>
-                        <p class="text-[11px] text-slate-400">Keine Aufstellung hinterlegt.</p>
+                    <div class="bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/80 rounded-lg p-2.5">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">${title}</div>
+                        <p class="text-[11px] text-slate-400 italic">Keine Aufstellung hinterlegt.</p>
                     </div>
                 `;
             }
 
             const sorted = players.slice().sort((a, b) => a.pos - b.pos);
             const rowsHtml = sorted.map(p => {
-                const pts = (p.correct1 || 0) + (p.correct2 || 0);
+                const c1 = Number(p.correct1) || 0;
+                const c2 = Number(p.correct2) || 0;
+                const pts = c1 + c2;
+                const ptsColor = pts === 4
+                    ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10'
+                    : pts >= 2
+                        ? 'text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800'
+                        : 'text-rose-600 dark:text-rose-400 bg-rose-500/10';
+
                 return `
-                    <div class="py-1.5 first:pt-0 last:pb-0 text-[11px]">
-                        <div class="flex justify-between items-center gap-2">
-                            <span class="font-medium text-slate-800 dark:text-slate-200 truncate">
-                                <span class="text-slate-400 mr-1">${p.pos}.</span>${p.name}
+                    <div class="py-1.5 first:pt-0 last:pb-0">
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span class="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                                <span class="font-mono text-[10px] text-slate-400 mr-1">${p.pos}.</span>${p.name}
                             </span>
-                            <span class="font-semibold text-slate-700 dark:text-slate-300 tabular-nums shrink-0">${pts}/4</span>
+                            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded tabular-nums shrink-0 ${ptsColor}">
+                                ${pts}/4
+                            </span>
                         </div>
-                        <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5 tabular-nums">
-                            <span>${p.cat1} (${p.correct1}/2)</span>
-                            <span>·</span>
-                            <span>${p.cat2} (${p.correct2}/2)</span>
+                        <div class="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 tabular-nums">
+                            <span class="truncate max-w-[150px]">${p.cat1} <strong class="font-mono text-slate-600 dark:text-slate-300">(${c1}/2)</strong></span>
+                            <span class="text-slate-300 dark:text-slate-700">•</span>
+                            <span class="truncate max-w-[150px]">${p.cat2} <strong class="font-mono text-slate-600 dark:text-slate-300">(${c2}/2)</strong></span>
                         </div>
                     </div>
                 `;
             }).join('');
 
             return `
-                <div class="bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-md p-2.5">
-                    <div class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 pb-1.5 mb-1.5 border-b border-slate-100 dark:border-slate-800">
-                        ${title}
+                <div class="bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/80 rounded-lg p-2.5">
+                    <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-slate-200/70 dark:border-slate-800">
+                        <span class="text-[11px] font-bold ${isOwnTeam ? 'text-sky-700 dark:text-sky-300' : 'text-slate-700 dark:text-slate-300'} truncate">
+                            ${title}
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">Kader</span>
                     </div>
-                    <div class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    <div class="divide-y divide-slate-200/60 dark:divide-slate-800/70">
                         ${rowsHtml}
                     </div>
                 </div>
@@ -875,6 +910,7 @@
             const kpiSub = document.getElementById('stat-h2h-sub');
             const avgComparison = document.getElementById('h2h-avg-comparison');
             const mergeToggleRow = document.getElementById('h2h-merge-toggle-row');
+            const recordPill = document.getElementById('h2h-record-pill');
 
             countBadge.innerText = `${list.length} ${list.length === 1 ? 'Duell' : 'Duelle'}`;
 
@@ -900,12 +936,12 @@
                     row.className = "py-2 flex justify-between items-center gap-2";
                     row.innerHTML = `
                         <div class="min-w-0 flex items-center gap-2">
-                            <span class="text-[10px] font-bold w-5 h-5 rounded flex items-center justify-center shrink-0 ${meta.badgeClass}">${meta.code}</span>
+                            <span class="text-[10px] font-mono font-bold w-5 h-5 rounded flex items-center justify-center shrink-0 ${meta.badgeClass}">${meta.code}</span>
                             <div class="min-w-0">
-                                <div class="font-semibold text-slate-900 dark:text-slate-100 tabular-nums flex items-center gap-1.5">
-                                    <span>${duel.ownScore} : ${duel.oppScore}</span>
-                                    <span class="font-normal text-slate-400">${duel.date || ''}</span>
-                                    ${hasLineup ? '<span title="Aufstellung & Kategorien hinterlegt" class="text-[10px] px-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-normal">Kader</span>' : ''}
+                                <div class="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums flex items-center gap-1.5">
+                                    <span>${duel.ownScore}:${duel.oppScore}</span>
+                                    <span class="font-sans font-normal text-slate-400">${duel.date || ''}</span>
+                                    ${hasLineup ? '<span title="Aufstellung & Kategorien hinterlegt" class="font-sans text-[10px] px-1.5 py-0.2 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-medium">Kader</span>' : ''}
                                 </div>
                                 ${duel.note ? `<span class="text-[11px] text-slate-500 block truncate">${duel.note}</span>` : ''}
                             </div>
@@ -923,6 +959,7 @@
                 kpiRecord.innerText = '0–0–0';
                 kpiSub.innerText = 'S – U – N';
                 avgComparison.innerText = '';
+                if (recordPill) recordPill.classList.add('hidden');
                 dashContainer.innerHTML = '<p class="text-xs text-slate-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>';
                 return;
             }
@@ -931,10 +968,12 @@
             let totalOwn = 0, totalOpp = 0;
 
             list.forEach(d => {
-                totalOwn += d.ownScore;
-                totalOpp += d.oppScore;
-                if (d.ownScore > d.oppScore) wins++;
-                else if (d.ownScore < d.oppScore) losses++;
+                const o = Number(d.ownScore) || 0;
+                const g = Number(d.oppScore) || 0;
+                totalOwn += o;
+                totalOpp += g;
+                if (o > g) wins++;
+                else if (o < g) losses++;
                 else draws++;
             });
 
@@ -942,69 +981,78 @@
             const avgOpp = (totalOpp / list.length).toFixed(1);
 
             kpiRecord.innerText = `${wins}–${draws}–${losses}`;
-            kpiSub.innerText = `Ø ${avgOwn} : ${avgOpp} Pkt`;
+            kpiSub.innerText = `Ø ${avgOwn} : ${avgOpp} Pkt.`;
+
+            if (recordPill) {
+                recordPill.classList.remove('hidden');
+                recordPill.innerHTML = `
+                    <span class="text-emerald-600 dark:text-emerald-400">${wins}</span>
+                    <span>-</span>
+                    <span class="text-amber-600 dark:text-amber-400">${draws}</span>
+                    <span>-</span>
+                    <span class="text-rose-600 dark:text-rose-400">${losses}</span>
+                `;
+            }
 
             const oppSeasonScores = appData.matches.map(m => m.teamScore || 0).filter(s => s > 0);
             if (oppSeasonScores.length > 0) {
                 const oppSeasonAvg = oppSeasonScores.reduce((a, b) => a + b, 0) / oppSeasonScores.length;
                 const diff = (totalOpp / list.length) - oppSeasonAvg;
                 const diffStr = diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1);
-                avgComparison.innerHTML = `<span class="font-semibold text-slate-800 dark:text-slate-200">${avgOpp} Ø</span> Punkte (${diffStr} vs. Saisonschnitt)`;
+                avgComparison.innerHTML = `Ø ${avgOwn} : ${avgOpp} Pkt. <span class="text-slate-400">(${diffStr} vs. Ø)</span>`;
             } else {
-                avgComparison.innerHTML = `Duell-Schnitt: <span class="font-semibold text-slate-800 dark:text-slate-200">${avgOwn} : ${avgOpp}</span>`;
+                avgComparison.textContent = `Ø ${avgOwn} : ${avgOpp} Pkt.`;
             }
 
-            // Rechte Spalte: Kartenliste der Begegnungen
+            // Rechte Spalte: Kartenliste der Begegnungen im selben Design wie index.html
             dashContainer.innerHTML = '';
             const oppLabel = appData.opponentName && appData.opponentName !== 'Unbekannter Gegner' ? appData.opponentName : 'Gegner';
 
             list.slice().reverse().forEach((duel, idx) => {
                 const realIdx = list.length - idx - 1;
-                const meta = getH2HOutcomeMeta(duel.ownScore, duel.oppScore);
-                const diff = duel.ownScore - duel.oppScore;
-                const diffBadge = diff > 0 ? `+${diff}` : `${diff}`;
+                const ownScore = Number(duel.ownScore) || 0;
+                const oppScore = Number(duel.oppScore) || 0;
+                const meta = getH2HOutcomeMeta(ownScore, oppScore);
                 const hasDetails = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
                                    (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
                 const isExpanded = !!expandedH2HDetails[realIdx];
 
                 const item = document.createElement('div');
-                item.className = "bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 rounded-lg px-3.5 py-2.5";
+                item.className = "bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-hidden transition";
 
                 let detailsSection = '';
                 if (hasDetails && isExpanded) {
                     detailsSection = `
-                        <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            ${renderLineupDetailColumn('AMP', duel.ownPlayers)}
-                            ${renderLineupDetailColumn(`${oppLabel}`, duel.oppPlayers)}
+                        <div class="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${renderLineupDetailColumn('Amnesiophobie', duel.ownPlayers, true)}
+                            ${renderLineupDetailColumn(oppLabel, duel.oppPlayers, false)}
                         </div>
                     `;
                 }
 
                 item.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${meta.badgeClass}">
-                                ${meta.label} (${diffBadge})
-                            </span>
-                            <div class="min-w-0">
-                                <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
-                                    AMP vs. ${oppLabel}
-                                    ${duel.note ? `<span class="text-slate-400 font-normal">· ${duel.note}</span>` : ''}
-                                </div>
-                                <div class="text-[11px] text-slate-500">${duel.date || 'Ohne Datum'}</div>
+                    <div class="px-3 py-2.5 flex items-center justify-between gap-2.5">
+                        <!-- Links: Datum & optionale Notiz -->
+                        <div class="min-w-0">
+                            <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
+                                ${duel.date || 'Ohne Datum'}
                             </div>
+                            ${duel.note ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${duel.note}</div>` : ''}
                         </div>
-                        <div class="flex items-center gap-2.5 shrink-0">
+
+                        <!-- Rechts: Ergebnis-Pill + Kader-Toggle -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="px-2.5 py-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 font-mono text-xs sm:text-sm font-bold tabular-nums ${meta.scoreClass}">
+                                ${ownScore}<span class="text-slate-400 mx-1">:</span>${oppScore}
+                            </div>
                             ${hasDetails ? `
                                 <button type="button" onclick="toggleH2HDetailCard(${realIdx})"
-                                        class="text-[11px] font-medium px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1">
-                                    <span>Kader & Kategorien</span>
-                                    <i data-lucide="chevron-down" class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
+                                        class="text-[11px] font-medium px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition inline-flex items-center gap-1 cursor-pointer"
+                                        title="Aufstellungen ein-/ausklappen">
+                                    <span class="hidden sm:inline">Kader</span>
+                                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
                                 </button>
                             ` : ''}
-                            <div class="text-sm font-bold text-slate-900 dark:text-slate-100 tabular-nums">
-                                ${duel.ownScore} : ${duel.oppScore}
-                            </div>
                         </div>
                     </div>
                     ${detailsSection}
@@ -1031,8 +1079,8 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <span class="font-semibold text-slate-900 dark:text-slate-100">Spieltag ${m.round}</span>
-                            <span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums">
-                                 ${m.teamScore !== undefined ? m.teamScore + ' Pkt' : 'k.A.'}
+                            <span class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 tabular-nums">
+                                ${m.teamScore !== undefined ? m.teamScore + ' Pkt.' : 'k.A.'}
                             </span>
                         </div>
                         <span class="text-[11px] text-slate-500 block truncate mt-0.5">${m.players.map(p => `${p.name} (${p.pos})`).join(' · ')}</span>
@@ -1052,7 +1100,7 @@
                 saveToStorage();
                 renderInputForm();
                 renderAllAnalyses();
-                showToast("Spieltag gelöscht");												
+                showToast("Spieltag gelöscht");
             });
         }
 
@@ -1064,7 +1112,7 @@
                 saveToStorage();
                 renderInputForm();
                 renderAllAnalyses();
-                showToast("Alle Daten gelöscht");												  
+                showToast("Alle Daten gelöscht");
             });
         }
 
@@ -1084,7 +1132,7 @@
         function renderTeamScoreOverview() {
             const effectiveMatches = getEffectiveOpponentMatches();
             const scores = effectiveMatches.map(m => m.teamScore || 0).filter(s => s > 0);
-            
+
             if (scores.length === 0) {
                 document.getElementById('stat-avg-score').innerText = '0.0';
                 document.getElementById('stat-max-score').innerText = '0';
@@ -1099,7 +1147,7 @@
             document.getElementById('stat-avg-score').innerText = avg.toFixed(1);
             document.getElementById('stat-max-score').innerText = max.toString();
             document.getElementById('stat-total-score').innerText = total.toString();
-        }																				 
+        }
 
         // Category Analysis Grid (The 12 Categories)
         function renderCategoryGrid() {
@@ -1155,7 +1203,7 @@
             sortedCategories.forEach(cat => {
                 const stat = catStats[cat];
                 const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-                
+
                 const sortedCatPlayers = Object.entries(stat.players).sort((a, b) => b[1] - a[1]);
                 let playersText = 'Keine Einsätze';
                 if (sortedCatPlayers.length > 0) {
@@ -1168,29 +1216,29 @@
 
                 let badgeClass = 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400';
                 if (stat.count > 0) {
-                    if (pct >= 75) badgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/60';
-                    else if (pct >= 50) badgeClass = 'bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-400 dark:border-amber-800/60';
-                    else badgeClass = 'bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-400 dark:border-rose-800/60';
+                    if (pct >= 75) badgeClass = 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400';
+                    else if (pct >= 50) badgeClass = 'bg-amber-500/15 text-amber-700 dark:text-amber-400';
+                    else badgeClass = 'bg-rose-500/15 text-rose-700 dark:text-rose-400';
                 }
 
                 const card = document.createElement('div');
-                card.className = "bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3 flex flex-col justify-between";
+                card.className = "bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3 flex flex-col justify-between";
                 card.innerHTML = `
                     <div>
                         <div class="flex justify-between items-start gap-1.5 mb-1.5">
-                            <span class="font-medium text-xs text-slate-900 dark:text-slate-100 leading-snug">${cat}</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded tabular-nums shrink-0 ${badgeClass}">${stat.count > 0 ? pct + '%' : '–'}</span>
+                            <span class="font-semibold text-xs text-slate-900 dark:text-white leading-snug">${cat}</span>
+                            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded tabular-nums shrink-0 ${badgeClass}">${stat.count > 0 ? pct + '%' : '–'}</span>
                         </div>
                         <div class="text-[11px] text-slate-500 tabular-nums">
-                            <span class="font-semibold text-slate-800 dark:text-slate-200">${stat.count}×</span> gewählt · ${stat.correct}/${stat.total} Pkt
+                            <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">${stat.count}×</span> gewählt · ${stat.correct}/${stat.total} Pkt.
                         </div>
-                        <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 truncate" title="${playersText}">
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate" title="${playersText}">
                             ${stat.count > 0 ? playersText : '–'}
                         </div>
                     </div>
 
                     <div class="mt-2.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 overflow-hidden">
-                        <div class="bg-slate-800 dark:bg-slate-300 h-1 rounded-full transition-all duration-300" style="width: ${(stat.count / maxCount) * 100}%"></div>
+                        <div class="bg-sky-500 dark:bg-sky-400 h-1 rounded-full transition-all duration-300" style="width: ${(stat.count / maxCount) * 100}%"></div>
                      </div>
                 `;
                 container.appendChild(card);
@@ -1218,14 +1266,14 @@
                 const sortedPlayers = Object.entries(playerCounts).sort((a, b) => b[1] - a[1]);
 
                 const card = document.createElement('div');
-                card.className = "bg-slate-50/70 dark:bg-slate-950/50 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3.5";
-                
+                card.className = "bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3.5";
+
                 let listHtml = sortedPlayers.map(([name, count]) => {
                     const pct = Math.round((count / totalPlayedInPos) * 100);
                     return `
                        <div class="flex justify-between text-xs py-1">
                             <span class="font-medium text-slate-800 dark:text-slate-200">${name}</span>
-                            <span class="text-slate-500 tabular-nums">${count}× <span class="text-slate-400">(${pct}%)</span></span>
+                            <span class="font-mono text-slate-500 tabular-nums">${count}× <span class="text-slate-400">(${pct}%)</span></span>
                       </div>
                     `;
                 }).join('');
@@ -1234,8 +1282,8 @@
 
                 card.innerHTML = `
                     <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-800">
-                        <span class="font-semibold text-xs text-slate-900 dark:text-slate-100">Position ${pos}</span>
-                        <span class="text-[11px] text-slate-400 tabular-nums">${totalPlayedInPos} Einsätze</span>
+                        <span class="font-bold text-xs text-slate-900 dark:text-white">Position ${pos}</span>
+                        <span class="font-mono text-[11px] text-slate-400 tabular-nums">${totalPlayedInPos} Einsätze</span>
                     </div>
                     <div class="divide-y divide-slate-100 dark:divide-slate-800/60">${listHtml}</div>
                 `;
@@ -1259,18 +1307,18 @@
                             name: p.name,
                             positions: {},
                             categories: {},
-                            matchCount: 0,										  
+                            matchCount: 0,
                             correct: 0,
                             total: 0
                         };
                     }
                     const pm = playerMap[p.name];
-                    pm.matchCount += 1;								   
+                    pm.matchCount += 1;
                     pm.positions[p.pos] = (pm.positions[p.pos] || 0) + 1;
-                    
+
                     pm.categories[p.cat1] = (pm.categories[p.cat1] || 0) + 1;
                     pm.categories[p.cat2] = (pm.categories[p.cat2] || 0) + 1;
-                    
+
                     pm.correct += (p.correct1 + p.correct2);
                     pm.total += 4;
                 });
@@ -1285,7 +1333,7 @@
             players.forEach(p => {
                 const favPosEntry = Object.entries(p.positions).sort((a,b) => b[1] - a[1])[0];
                 p.primaryPos = favPosEntry ? parseInt(favPosEntry[0]) : 99;
-                p.primaryPosCount = favPosEntry ? favPosEntry[1] : 0;																	 
+                p.primaryPosCount = favPosEntry ? favPosEntry[1] : 0;
             });
 
             players.sort((a, b) => {
@@ -1293,11 +1341,11 @@
                     return a.primaryPos - b.primaryPos;
                 }
                 return b.total - a.total;
-            });		   
+            });
 
             players.forEach(p => {
                 const pct = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
-                
+
                 const favCats = Object.entries(p.categories)
                     .sort((a,b) => b[1] - a[1])
                     .slice(0, 3)
@@ -1308,8 +1356,8 @@
                 row.innerHTML = `
                     <div>
                         <div class="flex items-center gap-2">
-                            <h4 class="font-semibold text-sm text-slate-900 dark:text-slate-100">${p.name}</h4>
-                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 tabular-nums">
+                            <h4 class="font-semibold text-sm text-slate-900 dark:text-white">${p.name}</h4>
+                            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 tabular-nums">
                                 ${p.primaryPosCount}/${p.matchCount} Spiele (Pos. ${p.primaryPos !== 99 ? p.primaryPos : '-'})
                             </span>
                         </div>
@@ -1317,9 +1365,9 @@
                             <span class="text-slate-700 dark:text-slate-300 font-medium">${favCats.join(', ') || 'Keine'}</span>
                         </div>
                     </div>
-                    <div class="text-right tabular-nums">
-                        <div class="text-sm font-bold text-slate-900 dark:text-slate-100">${pct}%</div>
-                        <div class="text-[11px] text-slate-500">${p.correct} / ${p.total} Pkt</div>
+                    <div class="text-right font-mono tabular-nums">
+                        <div class="text-sm font-bold text-sky-600 dark:text-sky-400">${pct}%</div>
+                        <div class="text-[11px] text-slate-500">${p.correct} / ${p.total} Pkt.</div>
                     </div>
                 `;
                 container.appendChild(row);
@@ -1346,7 +1394,7 @@
                 const losses = h2hList.filter(d => d.ownScore < d.oppScore).length;
                 const avgDiff = h2hList.reduce((acc, d) => acc + (d.ownScore - d.oppScore), 0) / h2hList.length;
                 const diffText = avgDiff >= 0 ? `+${avgDiff.toFixed(1)}` : avgDiff.toFixed(1);
-                tips.push(`<strong>Direktvergleich (${h2hList.length} ${h2hList.length === 1 ? 'Spiel' : 'Spiele'}):</strong> ${wins} ${wins === 1 ? 'Sieg' : 'Siege'}, ${losses} ${losses === 1 ? 'Niederlage' : 'Niederlagen'} (Ø Punktedifferenz: ${diffText} Pkt).`);
+                tips.push(`<strong>Direktvergleich (${h2hList.length} ${h2hList.length === 1 ? 'Spiel' : 'Spiele'}):</strong> ${wins} ${wins === 1 ? 'Sieg' : 'Siege'}, ${losses} ${losses === 1 ? 'Niederlage' : 'Niederlagen'} (Ø Punktedifferenz: ${diffText} Pkt.).`);
             }
 
             if (effectiveMatches.length > 0) {
@@ -1356,7 +1404,7 @@
                     catCounts[p.cat1]++;
                     catCounts[p.cat2]++;
                 }));
-                
+
                 const neverChosen = CATEGORIES.filter(c => catCounts[c] === 0);
                 if (neverChosen.length > 0) {
                     tips.push(`<strong>Bisher gemieden:</strong> ${neverChosen.slice(0, 3).join(', ')} wurden noch nie gewählt.`);
@@ -1401,120 +1449,6 @@
                 list.appendChild(li);
             });
         }
-
-        function loadDemoData() {
-            appData = {
-                opponentName: 'Suedwestkurve',
-                includeH2HInScouting: true,
-                headToHead: [
-                    {
-                        date: 'HR 2025',
-                        ownScore: 26,
-                        oppScore: 24,
-                        note: 'Auswärts knapp gewonnen',
-                        ownPlayers: [
-                            { name: 'Max', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Wissenschaft', correct2: 2 },
-                            { name: 'Lisa', pos: 2, cat1: 'Literatur & Medien', correct1: 2, cat2: 'Film & Fernsehen', correct2: 1 },
-                            { name: 'Tom', pos: 3, cat1: 'Sport & Spiele', correct1: 2, cat2: 'Welt & Natur', correct2: 1 },
-                            { name: 'Sarah', pos: 4, cat1: 'Musik', correct1: 1, cat2: 'Kunst & Kultur', correct2: 2 }
-                        ],
-                        oppPlayers: [
-                            { name: 'Sebastian K.', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Politik & Wirtschaft', correct2: 2 },
-                            { name: 'René', pos: 2, cat1: 'Literatur & Medien', correct1: 1, cat2: 'Sport & Spiele', correct2: 2 },
-                            { name: 'Roland', pos: 3, cat1: 'Musik', correct1: 1, cat2: 'Film & Fernsehen', correct2: 1 },
-                            { name: 'Sebastian J.', pos: 4, cat1: 'Wissenschaft', correct1: 2, cat2: 'Bonus 1', correct2: 1 }
-                        ]
-                    },
-                    { date: 'RR 2025', ownScore: 47, oppScore: 49, note: 'Bonus 2 entschieden' }
-                ],
-                matches: [
-                    {
-                        round: 1, date: '01.10.', teamScore: 48,
-                        players: [
-                            { name: 'Sebastian K.', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Politik & Wirtschaft', correct2: 2 },
-                            { name: 'René', pos: 2, cat1: 'Literatur & Medien', correct1: 2, cat2: 'Kunst & Kultur', correct2: 1 },
-                            { name: 'Roland', pos: 3, cat1: 'Sport & Spiele', correct1: 1, cat2: 'Musik', correct2: 1 },
-                            { name: 'Sebastian J.', pos: 4, cat1: 'Film & Fernsehen', correct1: 1, cat2: 'Lifestyle & Technik', correct2: 2 }
-                        ]
-                    },
-                    {
-                        round: 2, date: '08.10.', teamScore: 52,
-                        players: [
-                            { name: 'Sebastian J.', pos: 1, cat1: 'Geschichte', correct1: 2, cat2: 'Wissenschaft', correct2: 2 },
-                            { name: 'René', pos: 2, cat1: 'Sport & Spiele', correct1: 2, cat2: 'Musik', correct2: 1 },
-                            { name: 'Sebastian K.', pos: 3, cat1: 'Kunst & Kultur', correct1: 2, cat2: 'Literatur & Medien', correct2: 2 },
-                            { name: 'Roland', pos: 4, cat1: 'Film & Fernsehen', correct1: 1, cat2: 'Bonus 1', correct2: 0 }
-                        ]
-                    },
-                    {
-                        round: 3, date: '15.10.', teamScore: 46,
-                        players: [
-                            { name: 'Alex', pos: 1, cat1: 'Politik & Wirtschaft', correct1: 2, cat2: 'Geschichte', correct2: 1 },
-                            { name: 'Nicholas', pos: 2, cat1: 'Literatur & Medien', correct1: 2, cat2: 'Welt & Natur', correct2: 1 },
-                            { name: 'Sebastian J.', pos: 3, cat1: 'Musik', correct1: 1, cat2: 'Film & Fernsehen', correct2: 1 },
-                            { name: 'René', pos: 4, cat1: 'Bonus 2', correct1: 2, cat2: 'Lifestyle & Technik', correct2: 1 }
-                        ]
-                    }
-                ]
-            };
-            saveToStorage();
-            document.getElementById('opponent-name-input').value = appData.opponentName;
-            document.getElementById('h2h-include-in-scouting').checked = false;
-            renderInputForm();
-            renderAllAnalyses();
-            showToast("Beispieldaten geladen");
-        }
-
-        // Export/Import State
-        function exportData() {
-            const teamCode = appData.opponentName.replace(/\s+/g, '_');
-            const fileName = `Gegneranalyse_${teamCode}.json`;
-
-            const jsonStr = JSON.stringify(appData, null, 2);
-            const blob = new Blob([jsonStr], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = fileName;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function importDataPrompt() {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'application/json';
-            input.onchange = e => {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = event => {
-                        try {
-                            const imported = JSON.parse(event.target.result);
-                            if (imported.matches) {
-                                appData = normalizeAppData(imported);
-                                expandedH2HDetails = {};
-                                saveToStorage();
-                                document.getElementById('opponent-name-input').value = appData.opponentName || '';
-                                document.getElementById('h2h-include-in-scouting').checked = appData.includeH2HInScouting;
-                                renderInputForm();
-                                renderAllAnalyses();
-                                showToast("Daten erfolgreich importiert");
-                            } else {
-                                showToast("Ungültiges JSON-Format");
-                            }
-                        } catch(err) {
-                            showToast("Fehler beim Lesen der Datei");
-                        }
-                    };
-                    reader.readAsText(file);
-                }
-            };
-            input.click();
-        }
     </script>
 </body>
-<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 mt-auto text-xs text-slate-600 dark:text-slate-400">
-    <div id="site-footer"></div>
-</footer>
 </html>
