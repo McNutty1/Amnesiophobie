@@ -6,7 +6,7 @@ const SITE_CONFIG = {
         { id: 'dashboard', label: 'Startseite', href: 'index.html', icon: 'layout-dashboard' },
         { id: 'vorrunde',  label: 'Vorrunde', href: 'Vorrunde2027.html', icon: 'list-ordered' },
         // { id: 'hauptrunde', label: 'Hauptrunde', href: 'Hauptrunde2027.html', icon: 'trophy' },
-        { id: 'gegner', label: 'Gegner-Analyse', href: 'Gegner.html', icon: 'bar-chart' }
+        { id: 'gegner', label: 'Gegner-Analyse', href: 'Gegner.html', icon: 'bar-chart-2' }
     ],
 
     // 2. Externe Links (erscheinen im Menü & im Footer)
