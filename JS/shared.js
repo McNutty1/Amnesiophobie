@@ -36,6 +36,7 @@ const SITE_CONFIG = {
             { label: 'Zurücksetzen', onclick: 'applyPreset(\'reset\'); toggleMenu()', icon: 'rotate-ccw', danger: true }
         ],
         'Gegner.html': [
+		 { label: 'Daten pflegen', onclick: 'toggleEditorView(); toggleMenu()', icon: 'edit-3' },
             { label: 'Exportieren', onclick: 'exportData(); toggleMenu()', icon: 'upload' },
             { label: 'Importieren', onclick: 'importDataPrompt(); toggleMenu()', icon: 'download' },
             { label: 'Beispieldaten', onclick: 'loadDemoData(); toggleMenu()', icon: 'users', danger: false }
