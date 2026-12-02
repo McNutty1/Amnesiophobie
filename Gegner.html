@@ -42,13 +42,13 @@
 </head>
 <body class="min-h-full flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
 
-    <!-- Header (angeglichen an index.html) -->
+    <!-- Header -->
     <header class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap justify-between items-center gap-y-2 gap-x-3">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap justify-between items-center gap-y-2 gap-x-3">
             <!-- Links: Titel -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="p-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg border border-slate-200 dark:border-slate-700 shrink-0">
-                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                    <i data-lucide="presentation" class="w-4 h-4"></i>
                 </div>
                 <div class="flex items-center gap-2 min-w-0">
                     <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
@@ -68,7 +68,7 @@
                 </button>
             </div>
 
-            <!-- Rechts: Navigation, Theme & Menü -->
+            <!-- Rechts: Navigation, Modus-Switch, Theme & Menü -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:order-2">
                 <nav class="hidden md:flex items-center gap-1 mr-1">
                     <a href="index.html" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1">
@@ -80,6 +80,11 @@
                         <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400"></i>
                     </a>
                 </nav>
+
+                <!--button id="view-toggle-btn" onclick="toggleEditorView()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5 text-xs font-medium" title="Daten erfassen oder bearbeiten">
+                    <i data-lucide="edit-3" id="view-toggle-icon" class="w-3.5 h-3.5 text-sky-600 dark:text-sky-400"></i>
+                    <span id="view-toggle-label">Daten pflegen</span>
+                </button-->
 
                 <button onclick="toggleTheme()" class="p-2 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition" title="Design wechseln" aria-label="Design wechseln">
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
@@ -95,271 +100,316 @@
 
     <div id="site-drawer"></div>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 1: MATCH-BRIEFING (Standard-Ansicht für das 5-Minuten-Gespräch) -->
+    <!-- ===================================================================== -->
+    <main id="briefing-view" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-        <!-- LEFT COLUMN: Input Form & Match Entry (5 cols) -->
-        <div class="lg:col-span-5 flex flex-col gap-6 order-2 lg:order-1">
-
-            <!-- Team Name & Settings Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-                <div class="flex justify-between items-center mb-2.5">
-                    <label for="opponent-name-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Gegnerisches Team
-                    </label>
-                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="matches-count-badge">0 Spieltage</span>
-                </div>
-                <input type="text" id="opponent-name-input" placeholder="Teamname oder Kürzel (z. B. SWK)"
-                       onchange="updateOpponentName(this.value)"
-                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
-            </div>
-
-            <!-- New Spieltag Entry Form -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
-                    <h2 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300">
-                        Spieltag erfassen
+        <!-- 1. BRIEFING-KOPF: Gegner-Form & Direktbilanz nebeneinander -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 id="briefing-opponent-title" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+                        Unbekannter Gegner
                     </h2>
-                    <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 tabular-nums" id="form-match-label">Spieltag #1</span>
                 </div>
-
-                <form id="match-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4">
-
-                    <!-- Gesamtpunktzahl Feld -->
-                    <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex items-center justify-between gap-4">
-                        <div>
-                            <label for="team-total-score" class="text-xs font-semibold text-slate-900 dark:text-slate-100 block">Team-Gesamtpunkte</label>
-                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Erzielte Punkte an diesem Spieltag</span>
-                        </div>
-                        <input type="number" id="team-total-score" step="1" min="0" placeholder="0" required
-                               class="w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
-                    </div>
-
-                    <!-- Player Slots (Pos 1 to 4) -->
-                    <div class="space-y-3" id="player-inputs-container">
-                        <!-- JS injects 4 player rows -->
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Spieltag speichern
-                    </button>
-                </form>
-            </div>
-
-            <!-- Head-to-Head (Direktduelle) Entry & List Card -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
-                    <h2 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        Direktduell erfassen
-                    </h2>
-                    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="h2h-count-badge">0 Duelle</span>
-                </div>
-
-                <form id="h2h-form" onsubmit="handleH2HSubmit(event)" class="p-5 space-y-3.5 border-b border-slate-200 dark:border-slate-800">
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="h2h-own-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Eigene Punkte</label>
-                            <input type="number" id="h2h-own-score" step="1" min="0" placeholder="0"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
-                        </div>
-                        <div>
-                            <label for="h2h-opp-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Punkte Gegner</label>
-                            <input type="number" id="h2h-opp-score" step="1" min="0" placeholder="0"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="h2h-date" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Saison / Datum</label>
-                            <input type="text" id="h2h-date" placeholder="z. B. HR 2026"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
-                        </div>
-                        <div>
-                            <label for="h2h-note" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Notiz</label>
-                            <input type="text" id="h2h-note" placeholder="optional"
-                                   class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
-                        </div>
-                    </div>
-
-                    <!-- Toggle für optionale Aufstellungs- & Kategorie-Erfassung -->
-                    <div class="pt-1">
-                        <button type="button" onclick="toggleH2HLineupSection()" id="h2h-lineup-toggle-btn"
-                                class="w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-700 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
-                            <span class="flex items-center gap-1.5">
-                                <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500"></i>
-                                Aufstellung &amp; Kategorien
-                            </span>
-                            <i data-lucide="chevron-down" id="h2h-lineup-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
-                        </button>
-                    </div>
-
-                    <!-- Collapsible Lineup & Categories Container -->
-                    <div id="h2h-lineup-wrapper" class="hidden space-y-3 pt-1">
-                        <!-- Team Switcher Tabs -->
-                        <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium">
-                            <button type="button" id="h2h-tab-own" onclick="switchH2HLineupTab('own')"
-                                    class="py-1.5 px-2 rounded-md bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-semibold shadow-2xs transition">
-                                Amnesiophobie
-                            </button>
-                            <button type="button" id="h2h-tab-opp" onclick="switchH2HLineupTab('opp')"
-                                    class="py-1.5 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
-                                Gegner
-                            </button>
-                        </div>
-
-                        <!-- Eigene Aufstellung Inputs -->
-                        <div id="h2h-own-players-container" class="space-y-2.5"></div>
-
-                        <!-- Gegner Aufstellung Inputs -->
-                        <div id="h2h-opp-players-container" class="space-y-2.5 hidden"></div>
-                    </div>
-
-                    <button type="submit" class="w-full py-2 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Begegnung hinzufügen
-                    </button>
-                </form>
-
-                <!-- H2H History List (Left Column management) -->
-                <div class="p-5">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            Erfasste Begegnungen
-                        </span>
-                    </div>
-                    <div id="h2h-history-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
-                        <!-- H2H items -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Match History List -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        Erfasste Spieltage
-                    </h3>
-                    <button onclick="clearAllData()" class="text-xs text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition">
-                        Alle löschen
-                    </button>
-                </div>
-                <div id="match-history-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
-                    <!-- History items -->
-                </div>
-            </div>
-
-        </div>
-
-        <!-- RIGHT COLUMN: Analysis Dashboards & Insights (7 cols) -->
-        <div class="lg:col-span-7 flex flex-col gap-6 order-1 lg:order-2">
-
-            <!-- Team Performance & H2H KPI Cards -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Schnitt / Spieltag</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-avg-score">0.0</div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Punkte Ø</div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Bestleistung</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-max-score">0</div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Punkte Max</div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gesamtpunkte</div>
-                    <div class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-1 tabular-nums" id="stat-total-score">0</div>
-                    <div class="text-[11px] text-slate-500 mt-0.5">Kumuliert</div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Direktbilanz</div>
-                    <div class="text-2xl font-bold tracking-tight text-sky-600 dark:text-sky-400 mt-1 tabular-nums" id="stat-h2h-record">0–0–0</div>
-                    <div class="text-[11px] text-slate-500 mt-0.5 truncate tabular-nums" id="stat-h2h-sub">S – U – N</div>
-                </div>
-            </div>
-
-            <!-- Head-to-Head Dashboard Section (Design angeglichen an index.html) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm" id="h2h-dashboard-card">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap justify-between items-center gap-2">
-                    <div class="flex items-center gap-2">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                            Letzte Begegnungen
-                        </h3>
-                        <span id="h2h-record-pill" class="hidden inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums"></span>
-                    </div>
-                    <div id="h2h-avg-comparison" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
-                        <!-- Ø Vergleich wird per JS eingefügt -->
-                    </div>
-                </div>
-
-                <div class="p-5">
-                    <!-- Option: Gegner-Daten aus H2H in Gesamt-Scouting einbeziehen -->
-                    <div id="h2h-merge-toggle-row" class="hidden mb-3.5 pb-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <label for="h2h-include-in-scouting" class="text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer select-none">
-                            Daten aus Direktduellen in die Gesamt-Analyse einbeziehen
-                        </label>
+                <div class="flex items-center gap-3">
+                    <label id="h2h-merge-toggle-row" class="hidden inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer select-none">
                         <input type="checkbox" id="h2h-include-in-scouting" checked onchange="toggleH2HScoutingMerge(this.checked)"
                                class="rounded border-slate-300 dark:border-slate-700 text-sky-600 focus:ring-sky-500 cursor-pointer">
+                        <span>Direktduelle einrechnen</span>
+                    </label>
+                    <span id="scouting-source-hint" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded tabular-nums">
+                        0 Spiele
+                    </span>
+                </div>
+            </div>
+
+            <!-- 2-Spalten-Überblick: Links Gegner-Performance, Rechts Historie gegen uns -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-slate-800">
+
+                <!-- Links (5 Spalten): Bisherige Performance des Gegners -->
+                <div class="lg:col-span-5 p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 rounded-lg p-3">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Schnitt</div>
+                                <div class="text-xl font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums" id="stat-avg-score">0.0</div>
+                                <div class="text-[10px] text-slate-500">Pkt. / Spiel</div>
+                            </div>
+                            <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 rounded-lg p-3">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Bestwert</div>
+                                <div class="text-xl font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums" id="stat-max-score">0</div>
+                                <div class="text-[10px] text-slate-500">Maximum</div>
+                            </div>
+                            <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 rounded-lg p-3">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Gesamt</div>
+                                <div class="text-xl font-bold text-slate-900 dark:text-white mt-0.5 tabular-nums" id="stat-total-score">0</div>
+                                <div class="text-[10px] text-slate-500">Kumuliert</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kompakte Auffälligkeiten direkt hier integriert -->
+                    <div class="bg-sky-50/60 dark:bg-sky-950/30 border border-sky-200/60 dark:border-sky-800/50 rounded-lg p-3">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> Kurz-Zusammenfassung
+                        </div>
+                        <ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300" id="tactical-tips-list">
+                            <li>Trage mindestens 1–2 Spieltage ein, um erste Muster zu erkennen.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Rechts (7 Spalten): Historie gegen Amnesiophobie -->
+                <div class="lg:col-span-7 p-5" id="h2h-dashboard-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                Letzte Begegnungen
+                            </span>
+                            <span id="h2h-record-pill" class="hidden inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 tabular-nums"></span>
+                        </div>
+                        <div id="h2h-avg-comparison" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums"></div>
                     </div>
 
                     <div id="h2h-dashboard-list" class="space-y-2">
                         <p class="text-xs text-slate-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>
                     </div>
                 </div>
+
+            </div>
+        </section>
+
+        <!-- 2. SETZLISTE & KATEGORIEN NACH POSITION (Pos. 1 -> Pos. 4 zusammengefasst!) -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                        Mögliche Aufstellung &amp; Kategorien
+                    </h3>
+                </div>
             </div>
 
-            <!-- Category Overview Heatmap (The 12 Categories) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                        Kategorie-Analyse
-                    </h3>
-                    <span id="scouting-source-hint" class="text-[11px] font-mono text-slate-400"></span>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4" id="position-briefing-grid">
+                <!-- 4 kompakte Positions-Karten (Pos 1 bis Pos 4) -->
+            </div>
+        </section>
+
+        <!-- 3. KATEGORIE-RADAR: Meistgespielt vs. Gemieden -->
+        <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex flex-wrap justify-between items-center gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                    Kategorien
+                </h3>
+                <button type="button" onclick="toggleAllCategoriesModal()" class="text-[11px] font-medium text-sky-600 dark:text-sky-400 hover:underline">
+                    Alle 12 Kategorien ein-/ausblenden
+                </button>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Links (7 Spalten): Meistgewählte Kategorien -->
+                <div class="lg:col-span-7">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                        Am häufigsten gewählt
+                    </div>
+                    <div id="top-categories-list" class="divide-y divide-slate-100 dark:divide-slate-800/70 border border-slate-200/70 dark:border-slate-800 rounded-lg px-3.5 py-1 bg-slate-50/40 dark:bg-slate-950/30">
+                        <!-- Top Kategorien -->
+                    </div>
                 </div>
 
-                <div class="p-5">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="category-grid">
-                        <!-- 12 categories grid injected via JS -->
+                <!-- Rechts (5 Spalten): Selten oder nie gewählte Kategorien -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                            Nie gewählt (0×)
+                        </div>
+                        <div id="avoided-categories-list" class="flex flex-wrap gap-1.5">
+                            <!-- 0x Kategorien Pills -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                            Selten gewählt (1×)
+                        </div>
+                        <div id="rare-categories-list" class="flex flex-wrap gap-1.5">
+                            <!-- 1x Kategorien Pills -->
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Setzlisten & Positionen Grid (Pos 1-4 Analysis) -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                        Positionen-Verteilung
-                    </h3>
+            <!-- Optional aufklappbare Gesamt-Matrix aller 12 Kategorien -->
+            <div id="full-category-grid-wrapper" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Alle 12 Kategorien im Detail
                 </div>
-                <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3" id="position-analysis-grid">
-                    <!-- Position 1 to 4 cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5" id="category-grid">
+                    <!-- 12 categories grid injected via JS -->
                 </div>
             </div>
-
-            <!-- Player Individual Scouting Cards -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
-                <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 flex justify-between items-center">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                        Einzelspieler
-                    </h3>
-                </div>
-                <div class="p-5 divide-y divide-slate-100 dark:divide-slate-800/80" id="player-scout-container">
-                    <!-- Individual players summary -->
-                </div>
-            </div>
-
-            <!-- Tactical Recommendations Banner -->
-            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
-                <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-2">
-                    <i data-lucide="info" class="w-3.5 h-3.5 text-sky-500"></i> Auffälligkeiten &amp; Muster
-                </h3>
-                <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc list-inside" id="tactical-tips-list">
-                    <li>Trage mindestens 1–2 Spieltage ein, um erste Muster zu erkennen.</li>
-                </ul>
-            </div>
-
-        </div>
+        </section>
 
     </main>
+
+    <!-- ===================================================================== -->
+    <!-- ANSICHT 2: DATEN ERFASSEN & VERWALTEN (Bei Bedarf per Button öffnen)  -->
+    <!-- ===================================================================== -->
+    <section id="editor-view" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-3.5 shadow-sm">
+            <div>
+                <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daten erfassen &amp; verwalten</h2>
+                <p class="text-xs text-slate-500">Neue Spieltage oder Direktduelle eintragen und als JSON exportieren.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="importDataPrompt()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> JSON Import
+                </button>
+                <button type="button" onclick="exportData()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white transition inline-flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON Export
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Linke Seite: Spieltag erfassen -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Team Name -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="opponent-name-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Gegnerisches Team
+                        </label>
+                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="matches-count-badge">0 Spieltage</span>
+                    </div>
+                    <input type="text" id="opponent-name-input" placeholder="Teamname oder Kürzel (z. B. SWK)"
+                           onchange="updateOpponentName(this.value)"
+                           class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3.5 py-2 text-sm font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition">
+                </div>
+
+                <!-- Spieltag Formular -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                    <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
+                        <h3 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300">
+                            Spieltag erfassen
+                        </h3>
+                        <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 tabular-nums" id="form-match-label">Spieltag #1</span>
+                    </div>
+
+                    <form id="match-form" onsubmit="handleFormSubmit(event)" class="p-5 space-y-4">
+                        <div class="bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-lg p-3 flex items-center justify-between gap-4">
+                            <div>
+                                <label for="team-total-score" class="text-xs font-semibold text-slate-900 dark:text-slate-100 block">Team-Gesamtpunkte</label>
+                                <span class="text-[11px] text-slate-500 dark:text-slate-400">Erzielte Punkte an diesem Spieltag</span>
+                            </div>
+                            <input type="number" id="team-total-score" step="1" min="0" placeholder="0" required
+                                   class="w-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+
+                        <div class="space-y-3" id="player-inputs-container"></div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Spieltag speichern
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Erfasste Spieltage Liste -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Erfasste Spieltage
+                        </h3>
+                        <button onclick="clearAllData()" class="text-xs text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition">
+                            Alle löschen
+                        </button>
+                    </div>
+                    <div id="match-history-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs"></div>
+                </div>
+            </div>
+
+            <!-- Rechte Seite: Direktduelle erfassen & verwalten -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                    <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/70 dark:bg-slate-950/40">
+                        <h3 class="font-bold uppercase tracking-wider text-xs text-slate-700 dark:text-slate-300">
+                            Direktduell erfassen
+                        </h3>
+                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400 tabular-nums" id="h2h-count-badge">0 Duelle</span>
+                    </div>
+
+                    <form id="h2h-form" onsubmit="handleH2HSubmit(event)" class="p-5 space-y-3.5 border-b border-slate-200 dark:border-slate-800">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="h2h-own-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Eigene Punkte</label>
+                                <input type="number" id="h2h-own-score" step="1" min="0" placeholder="0"
+                                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                            <div>
+                                <label for="h2h-opp-score" class="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1">Punkte Gegner</label>
+                                <input type="number" id="h2h-opp-score" step="1" min="0" placeholder="0"
+                                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-center font-mono font-bold text-sm text-slate-900 dark:text-slate-100 tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="h2h-date" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Saison / Datum</label>
+                                <input type="text" id="h2h-date" placeholder="z. B. HR 2026"
+                                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                            </div>
+                            <div>
+                                <label for="h2h-note" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mb-1">Notiz</label>
+                                <input type="text" id="h2h-note" placeholder="optional"
+                                       class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-sky-500">
+                            </div>
+                        </div>
+
+                        <div class="pt-1">
+                            <button type="button" onclick="toggleH2HLineupSection()" id="h2h-lineup-toggle-btn"
+                                    class="w-full py-1.5 px-3 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-700 text-xs font-medium text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="users" class="w-3.5 h-3.5 text-slate-500"></i>
+                                    Aufstellung &amp; Kategorien
+                                </span>
+                                <i data-lucide="chevron-down" id="h2h-lineup-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform"></i>
+                            </button>
+                        </div>
+
+                        <div id="h2h-lineup-wrapper" class="hidden space-y-3 pt-1">
+                            <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-medium">
+                                <button type="button" id="h2h-tab-own" onclick="switchH2HLineupTab('own')"
+                                        class="py-1.5 px-2 rounded-md bg-white dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-semibold shadow-2xs transition">
+                                    Amnesiophobie
+                                </button>
+                                <button type="button" id="h2h-tab-opp" onclick="switchH2HLineupTab('opp')"
+                                        class="py-1.5 px-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+                                    Gegner
+                                </button>
+                            </div>
+                            <div id="h2h-own-players-container" class="space-y-2.5"></div>
+                            <div id="h2h-opp-players-container" class="space-y-2.5 hidden"></div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Begegnung hinzufügen
+                        </button>
+                    </form>
+
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Erfasste Begegnungen
+                            </span>
+                        </div>
+                        <div id="h2h-history-list" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Toast & Confirmation Modal -->
     <div id="toast-msg" class="fixed bottom-5 right-5 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-800 dark:border-slate-200 hidden transition-opacity">
@@ -393,6 +443,12 @@
             'Welt & Natur', 'Wissenschaft', 'Bonus 1', 'Bonus 2'
         ];
 
+        const STANDARD_CATEGORIES = [
+            'Geschichte', 'Politik & Wirtschaft', 'Kunst & Kultur', 'Literatur & Medien',
+            'Film & Fernsehen', 'Musik', 'Sport & Spiele', 'Lifestyle & Technik',
+            'Welt & Natur', 'Wissenschaft'
+        ];
+
         // State Storage
         let appData = {
             opponentName: 'Unbekannter Gegner',
@@ -401,8 +457,35 @@
             includeH2HInScouting: true
         };
 
+        let isEditorOpen = false;
         let h2hLineupOpen = false;
         let expandedH2HDetails = {};
+
+        function toggleEditorView() {
+            isEditorOpen = !isEditorOpen;
+            const briefingEl = document.getElementById('briefing-view');
+            const editorEl = document.getElementById('editor-view');
+            const labelEl = document.getElementById('view-toggle-label');
+            const iconEl = document.getElementById('view-toggle-icon');
+
+            if (isEditorOpen) {
+               briefingEl.classList.add('hidden');
+                editorEl.classList.remove('hidden');
+                //labelEl.textContent = 'Zurück zum Briefing';
+                //iconEl.setAttribute('data-lucide', 'presentation');
+            } else {
+                editorEl.classList.add('hidden');
+                briefingEl.classList.remove('hidden');
+                //labelEl.textContent = 'Daten pflegen';
+                //iconEl.setAttribute('data-lucide', 'edit-3');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleAllCategoriesModal() {
+            const wrapper = document.getElementById('full-category-grid-wrapper');
+            if (wrapper) wrapper.classList.toggle('hidden');
+        }
 
         function normalizeAppData(data) {
             return {
@@ -577,7 +660,6 @@
             }
         }
 
-        // Helper: Baut eine 4-Spieler-Eingabemaske
         function buildPlayerSlotInputs(container, prefix, isRequired) {
             container.innerHTML = '';
             const reqAttr = isRequired ? 'required' : '';
@@ -595,7 +677,6 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <!-- Kategorie 1 -->
                         <div class="space-y-1">
                             <select id="${prefix}-cat1-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500">
                                 ${catOptions}
@@ -610,7 +691,6 @@
                             </div>
                         </div>
 
-                        <!-- Kategorie 2 -->
                         <div class="space-y-1">
                             <select id="${prefix}-cat2-${pos}" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-500">
                                 ${catOptions}
@@ -637,7 +717,6 @@
             }
         }
 
-        // Render Input Form for Spieltag
         function renderInputForm() {
             const container = document.getElementById('player-inputs-container');
             document.getElementById('form-match-label').innerText = `Spieltag #${appData.matches.length + 1}`;
@@ -646,7 +725,6 @@
             buildPlayerSlotInputs(container, 'p', true);
         }
 
-        // Render Optional H2H Lineup Forms (Own & Opponent)
         function renderH2HLineupInputs() {
             buildPlayerSlotInputs(document.getElementById('h2h-own-players-container'), 'h2h-own', false);
             buildPlayerSlotInputs(document.getElementById('h2h-opp-players-container'), 'h2h-opp', false);
@@ -707,7 +785,6 @@
             return players;
         }
 
-        // Handle Spieltag Form Submission
         function handleFormSubmit(e) {
             e.preventDefault();
 
@@ -727,7 +804,6 @@
             showToast("Spieltag gespeichert");
         }
 
-        // --- HEAD-TO-HEAD (DIREKTDUELLE) LOGIC ---
         function handleH2HSubmit(e) {
             e.preventDefault();
 
@@ -845,7 +921,6 @@
             return [...baseMatches, ...h2hMatches];
         }
 
-        // Kader-Spalte im identischen Stil wie index.html
         function renderLineupDetailColumn(title, players, isOwnTeam = false) {
             if (!Array.isArray(players) || players.length === 0) {
                 return `
@@ -906,58 +981,53 @@
             const countBadge = document.getElementById('h2h-count-badge');
             const leftContainer = document.getElementById('h2h-history-list');
             const dashContainer = document.getElementById('h2h-dashboard-list');
-            const kpiRecord = document.getElementById('stat-h2h-record');
-            const kpiSub = document.getElementById('stat-h2h-sub');
             const avgComparison = document.getElementById('h2h-avg-comparison');
             const mergeToggleRow = document.getElementById('h2h-merge-toggle-row');
             const recordPill = document.getElementById('h2h-record-pill');
 
-            countBadge.innerText = `${list.length} ${list.length === 1 ? 'Duell' : 'Duelle'}`;
+            if (countBadge) countBadge.innerText = `${list.length} ${list.length === 1 ? 'Duell' : 'Duelle'}`;
 
             const hasAnyOppLineup = list.some(d => Array.isArray(d.oppPlayers) && d.oppPlayers.length > 0);
-            if (hasAnyOppLineup) {
-                mergeToggleRow.classList.remove('hidden');
-            } else {
-                mergeToggleRow.classList.add('hidden');
+            if (mergeToggleRow) {
+                mergeToggleRow.classList.toggle('hidden', !hasAnyOppLineup);
             }
 
-            // 1. Linke Spalte (Verwaltung)
-            leftContainer.innerHTML = '';
-            if (list.length === 0) {
-                leftContainer.innerHTML = '<p class="text-slate-400 py-1.5">Noch keine Duelle erfasst.</p>';
-            } else {
-                list.slice().reverse().forEach((duel, idx) => {
-                    const realIdx = list.length - idx - 1;
-                    const meta = getH2HOutcomeMeta(duel.ownScore, duel.oppScore);
-                    const hasLineup = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
-                                      (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
+            // Editor-Liste
+            if (leftContainer) {
+                leftContainer.innerHTML = '';
+                if (list.length === 0) {
+                    leftContainer.innerHTML = '<p class="text-slate-400 py-1.5">Noch keine Duelle erfasst.</p>';
+                } else {
+                    list.slice().reverse().forEach((duel, idx) => {
+                        const realIdx = list.length - idx - 1;
+                        const meta = getH2HOutcomeMeta(duel.ownScore, duel.oppScore);
+                        const hasLineup = (Array.isArray(duel.ownPlayers) && duel.ownPlayers.length > 0) ||
+                                          (Array.isArray(duel.oppPlayers) && duel.oppPlayers.length > 0);
 
-                    const row = document.createElement('div');
-                    row.className = "py-2 flex justify-between items-center gap-2";
-                    row.innerHTML = `
-                        <div class="min-w-0 flex items-center gap-2">
-                            <span class="text-[10px] font-mono font-bold w-5 h-5 rounded flex items-center justify-center shrink-0 ${meta.badgeClass}">${meta.code}</span>
-                            <div class="min-w-0">
-                                <div class="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums flex items-center gap-1.5">
-                                    <span>${duel.ownScore}:${duel.oppScore}</span>
-                                    <span class="font-sans font-normal text-slate-400">${duel.date || ''}</span>
-                                    ${hasLineup ? '<span title="Aufstellung & Kategorien hinterlegt" class="font-sans text-[10px] px-1.5 py-0.2 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-medium">Kader</span>' : ''}
+                        const row = document.createElement('div');
+                        row.className = "py-2 flex justify-between items-center gap-2";
+                        row.innerHTML = `
+                            <div class="min-w-0 flex items-center gap-2">
+                                <span class="text-[10px] font-mono font-bold w-5 h-5 rounded flex items-center justify-center shrink-0 ${meta.badgeClass}">${meta.code}</span>
+                                <div class="min-w-0">
+                                    <div class="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums flex items-center gap-1.5">
+                                        <span>${duel.ownScore}:${duel.oppScore}</span>
+                                        <span class="font-sans font-normal text-slate-400">${duel.date || ''}</span>
+                                        ${hasLineup ? '<span class="font-sans text-[10px] px-1.5 py-0.2 rounded bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 font-medium">Kader</span>' : ''}
+                                    </div>
+                                    ${duel.note ? `<span class="text-[11px] text-slate-500 block truncate">${duel.note}</span>` : ''}
                                 </div>
-                                ${duel.note ? `<span class="text-[11px] text-slate-500 block truncate">${duel.note}</span>` : ''}
                             </div>
-                        </div>
-                        <button onclick="deleteH2HMatch(${realIdx})" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0" title="Begegnung löschen">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    `;
-                    leftContainer.appendChild(row);
-                });
+                            <button onclick="deleteH2HMatch(${realIdx})" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0" title="Begegnung löschen">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        `;
+                        leftContainer.appendChild(row);
+                    });
+                }
             }
 
-            // 2. KPI-Karte & Rechte Analyse-Ansicht
             if (list.length === 0) {
-                kpiRecord.innerText = '0–0–0';
-                kpiSub.innerText = 'S – U – N';
                 avgComparison.innerText = '';
                 if (recordPill) recordPill.classList.add('hidden');
                 dashContainer.innerHTML = '<p class="text-xs text-slate-400">Noch keine direkten Duelle gegen dieses Team hinterlegt.</p>';
@@ -980,31 +1050,19 @@
             const avgOwn = (totalOwn / list.length).toFixed(1);
             const avgOpp = (totalOpp / list.length).toFixed(1);
 
-            kpiRecord.innerText = `${wins}–${draws}–${losses}`;
-            kpiSub.innerText = `Ø ${avgOwn} : ${avgOpp} Pkt.`;
-
             if (recordPill) {
                 recordPill.classList.remove('hidden');
                 recordPill.innerHTML = `
-                    <span class="text-emerald-600 dark:text-emerald-400">${wins}</span>
-                    <span>-</span>
-                    <span class="text-amber-600 dark:text-amber-400">${draws}</span>
-                    <span>-</span>
-                    <span class="text-rose-600 dark:text-rose-400">${losses}</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">${wins}S</span>
+                    <span class="text-slate-400">·</span>
+                    <span class="text-amber-600 dark:text-amber-400">${draws}U</span>
+                    <span class="text-slate-400">·</span>
+                    <span class="text-rose-600 dark:text-rose-400">${losses}N</span>
                 `;
             }
 
-            const oppSeasonScores = appData.matches.map(m => m.teamScore || 0).filter(s => s > 0);
-            if (oppSeasonScores.length > 0) {
-                const oppSeasonAvg = oppSeasonScores.reduce((a, b) => a + b, 0) / oppSeasonScores.length;
-                const diff = (totalOpp / list.length) - oppSeasonAvg;
-                const diffStr = diff >= 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1);
-                avgComparison.innerHTML = `Ø ${avgOwn} : ${avgOpp} Pkt. <span class="text-slate-400">(${diffStr} vs. Ø)</span>`;
-            } else {
-                avgComparison.textContent = `Ø ${avgOwn} : ${avgOpp} Pkt.`;
-            }
+            avgComparison.textContent = `Ø ${avgOwn} : ${avgOpp} Pkt.`;
 
-            // Rechte Spalte: Kartenliste der Begegnungen im selben Design wie index.html
             dashContainer.innerHTML = '';
             const oppLabel = appData.opponentName && appData.opponentName !== 'Unbekannter Gegner' ? appData.opponentName : 'Gegner';
 
@@ -1018,12 +1076,12 @@
                 const isExpanded = !!expandedH2HDetails[realIdx];
 
                 const item = document.createElement('div');
-                item.className = "bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-hidden transition";
+                item.className = "bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-hidden transition";
 
                 let detailsSection = '';
                 if (hasDetails && isExpanded) {
                     detailsSection = `
-                        <div class="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="px-3 pb-3 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             ${renderLineupDetailColumn('Amnesiophobie', duel.ownPlayers, true)}
                             ${renderLineupDetailColumn(oppLabel, duel.oppPlayers, false)}
                         </div>
@@ -1031,8 +1089,7 @@
                 }
 
                 item.innerHTML = `
-                    <div class="px-3 py-2.5 flex items-center justify-between gap-2.5">
-                        <!-- Links: Datum & optionale Notiz -->
+                    <div class="px-3 py-2 flex items-center justify-between gap-2.5">
                         <div class="min-w-0">
                             <div class="text-xs font-medium text-slate-800 dark:text-slate-200 truncate">
                                 ${duel.date || 'Ohne Datum'}
@@ -1040,14 +1097,13 @@
                             ${duel.note ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${duel.note}</div>` : ''}
                         </div>
 
-                        <!-- Rechts: Ergebnis-Pill + Kader-Toggle -->
                         <div class="flex items-center gap-2 shrink-0">
-                            <div class="px-2.5 py-1 rounded-md bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 font-mono text-xs sm:text-sm font-bold tabular-nums ${meta.scoreClass}">
+                            <div class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700/80 font-mono text-xs sm:text-sm font-bold tabular-nums ${meta.scoreClass}">
                                 ${ownScore}<span class="text-slate-400 mx-1">:</span>${oppScore}
                             </div>
                             ${hasDetails ? `
                                 <button type="button" onclick="toggleH2HDetailCard(${realIdx})"
-                                        class="text-[11px] font-medium px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition inline-flex items-center gap-1 cursor-pointer"
+                                        class="text-[11px] font-medium px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition inline-flex items-center gap-1 cursor-pointer"
                                         title="Aufstellungen ein-/ausklappen">
                                     <span class="hidden sm:inline">Kader</span>
                                     <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}"></i>
@@ -1061,9 +1117,9 @@
             });
         }
 
-        // Render History List
         function renderHistoryList() {
             const container = document.getElementById('match-history-list');
+            if (!container) return;
             container.innerHTML = '';
 
             if (appData.matches.length === 0) {
@@ -1083,7 +1139,7 @@
                                 ${m.teamScore !== undefined ? m.teamScore + ' Pkt.' : 'k.A.'}
                             </span>
                         </div>
-                        <span class="text-[11px] text-slate-500 block truncate mt-0.5">${m.players.map(p => `${p.name} (${p.pos})`).join(' · ')}</span>
+                        <span class="text-[11px] text-slate-500 block truncate mt-0.5">${m.players.map(p => `${p.name}: ${p.cat1} (${p.correct1}) &amp; ${p.cat2} (${p.correct2})`).join(' <br> ')}</span>
                     </div>
                     <button onclick="deleteMatch(${realIdx})" class="text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0" title="Spieltag löschen">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -1118,21 +1174,28 @@
 
         // Core Render Aggregations
         function renderAllAnalyses() {
+            const titleEl = document.getElementById('briefing-opponent-title');
+            if (titleEl) titleEl.textContent = appData.opponentName || 'Unbekannter Gegner';
+
             renderTeamScoreOverview();
             renderHeadToHead();
-            renderHistoryList();
+            renderPositionBriefingCards();
+            renderCategorySummary();
             renderCategoryGrid();
-            renderPositionAnalysis();
-            renderPlayerScouting();
             renderTacticalTips();
+            renderHistoryList();
             if (window.lucide) lucide.createIcons();
         }
 
-        // Team Score Statistics
+        // 1. Team Score Statistics
         function renderTeamScoreOverview() {
             const effectiveMatches = getEffectiveOpponentMatches();
-            const scores = effectiveMatches.map(m => m.teamScore || 0).filter(s => s > 0);
+            const hintEl = document.getElementById('scouting-source-hint');
+            if (hintEl) {
+                hintEl.textContent = `${effectiveMatches.length} ${effectiveMatches.length === 1 ? 'Spiel' : 'Spiele'} analysiert`;
+            }
 
+            const scores = effectiveMatches.map(m => m.teamScore || 0).filter(s => s > 0);
             if (scores.length === 0) {
                 document.getElementById('stat-avg-score').innerText = '0.0';
                 document.getElementById('stat-max-score').innerText = '0';
@@ -1149,20 +1212,236 @@
             document.getElementById('stat-total-score').innerText = total.toString();
         }
 
-        // Category Analysis Grid (The 12 Categories)
-        function renderCategoryGrid() {
-            const container = document.getElementById('category-grid');
-            const hintEl = document.getElementById('scouting-source-hint');
+        // 3. ZUSAMMENGEFASSTE POSITIONS- & SPIELER-KARTEN (Pos. 1 -> Pos. 4)
+        function renderPositionBriefingCards() {
+            const container = document.getElementById('position-briefing-grid');
+            if (!container) return;
             container.innerHTML = '';
 
             const effectiveMatches = getEffectiveOpponentMatches();
-            const h2hIncludedCount = effectiveMatches.filter(m => m.source === 'h2h').length;
-            if (hintEl) {
-                hintEl.innerText = h2hIncludedCount > 0
-                    ? `inkl. ${h2hIncludedCount} ${h2hIncludedCount === 1 ? 'Direktduell' : 'Direktduelle'}`
+
+            for (let pos = 1; pos <= 4; pos++) {
+                const playerStats = new Map();
+                let totalInPos = 0;
+
+                effectiveMatches.forEach(m => {
+                    const p = (m.players || []).find(x => Number(x.pos) === pos);
+                    if (!p || !p.name) return;
+
+                    totalInPos++;
+                    const name = p.name.trim();
+                    if (!playerStats.has(name)) {
+                        playerStats.set(name, {
+                            name,
+                            count: 0,
+                            correct: 0,
+                            total: 0,
+                            cats: new Map()
+                        });
+                    }
+                    const entry = playerStats.get(name);
+                    entry.count += 1;
+                    entry.correct += (Number(p.correct1) || 0) + (Number(p.correct2) || 0);
+                    entry.total += 4;
+
+                    [
+                        { cat: p.cat1, ok: Number(p.correct1) || 0 },
+                        { cat: p.cat2, ok: Number(p.correct2) || 0 }
+                    ].forEach(pick => {
+                        if (!pick.cat) return;
+                        if (!entry.cats.has(pick.cat)) {
+                            entry.cats.set(pick.cat, { count: 0, correct: 0, total: 0 });
+                        }
+                        const cEntry = entry.cats.get(pick.cat);
+                        cEntry.count += 1;
+                        cEntry.correct += pick.ok;
+                        cEntry.total += 2;
+                    });
+                });
+
+                const sortedPlayers = Array.from(playerStats.values()).sort((a, b) => b.count - a.count || b.correct - a.correct);
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3";
+
+                if (sortedPlayers.length === 0) {
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800 pb-2">
+                            <span class="font-mono text-xs font-bold text-sky-600 dark:text-sky-400">Position ${pos}</span>
+                            <span class="text-[11px] text-slate-400">Keine Daten</span>
+                        </div>
+                        <p class="text-xs text-slate-400 italic py-2">Noch kein Einsatz auf dieser Position erfasst.</p>
+                    `;
+                    container.appendChild(card);
+                    continue;
+                }
+
+                const mainPlayer = sortedPlayers[0];
+                const backups = sortedPlayers.slice(1);
+                const mainShare = Math.round((mainPlayer.count / totalInPos) * 100);
+                const mainAcc = mainPlayer.total > 0 ? Math.round((mainPlayer.correct / mainPlayer.total) * 100) : 0;
+
+                const topCats = Array.from(mainPlayer.cats.entries())
+                    .sort((a, b) => b[1].count - a[1].count || b[1].correct - a[1].correct)
+                    .map(([catName, cInfo]) => {
+                        const cPct = cInfo.total > 0 ? Math.round((cInfo.correct / cInfo.total) * 100) : 0;
+                        const badgeColor = cPct >= 75
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-800/60'
+                            : cPct >= 50
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-200/70 dark:border-amber-800/60'
+                                : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-200/70 dark:border-rose-800/60';
+
+                        return `
+                            <span class="inline-flex items-center gap-1.5 text-[11px] px-2 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                                <span class="font-medium text-slate-800 dark:text-slate-200">${catName}</span>
+                                <span class="font-mono text-[10px] font-bold px-1 rounded border ${badgeColor} tabular-nums">${cInfo.count}× · ${cPct}%</span>
+                            </span>
+                        `;
+                    }).join('');
+
+                const backupsHtml = backups.length > 0
+                    ? `<div class="pt-2 border-t border-slate-200/70 dark:border-slate-800/80 text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <span class="font-semibold text-slate-400">Alternativen:</span>
+                        ${backups.map(b => {
+                            const bCats = Array.from(b.cats.entries()).sort((x, y) => y[1].count - x[1].count).slice(0, 2).map(([cn]) => cn).join(', ');
+                            return `<span><strong class="text-slate-700 dark:text-slate-300">${b.name}</strong> (${b.count}×${bCats ? ' · ' + bCats : ''})</span>`;
+                        }).join('<span>•</span>')}
+                       </div>`
                     : '';
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Kopf: Position + Hauptspieler + Quote -->
+                        <div class="flex items-start justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-200/70 dark:border-slate-800">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300">
+                                        POS ${pos}
+                                    </span>
+                                    <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                                        ${mainPlayer.name}
+                                    </h4>
+                                </div>
+                                <div class="text-[11px] text-slate-500 mt-1 tabular-nums">
+                                    ${mainPlayer.count}/${totalInPos} Einsätze · ${mainShare}%
+                                </div>
+                            </div>
+                            <div class="text-right font-mono tabular-nums shrink-0">
+                                <div class="text-sm font-bold text-sky-600 dark:text-sky-400">${mainAcc}%</div>
+                                <div class="text-[10px] text-slate-400">${mainPlayer.correct}/${mainPlayer.total} Pkt.</div>
+                            </div>
+                        </div>
+
+                        <!-- Gewählte Kategorien dieses Spielers -->
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                                Bevorzugte Kategorien
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${topCats || '<span class="text-xs text-slate-400">Keine Kategorien</span>'}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${backupsHtml}
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // 4. KATEGORIE-ÜBERBLICK (Top-Kategorien vs. Gemiedene Kategorien)
+        function renderCategorySummary() {
+            const topContainer = document.getElementById('top-categories-list');
+            const avoidedContainer = document.getElementById('avoided-categories-list');
+            const rareContainer = document.getElementById('rare-categories-list');
+            if (!topContainer || !avoidedContainer || !rareContainer) return;
+
+            const effectiveMatches = getEffectiveOpponentMatches();
+            const catStats = {};
+            CATEGORIES.forEach(c => catStats[c] = { count: 0, correct: 0, total: 0, players: {} });
+
+            effectiveMatches.forEach(m => {
+                (m.players || []).forEach(p => {
+                    [
+                        { cat: p.cat1, ok: Number(p.correct1) || 0 },
+                        { cat: p.cat2, ok: Number(p.correct2) || 0 }
+                    ].forEach(pick => {
+                        if (!pick.cat || !catStats[pick.cat]) return;
+                        catStats[pick.cat].count += 1;
+                        catStats[pick.cat].correct += pick.ok;
+                        catStats[pick.cat].total += 2;
+                        if (p.name) {
+                            catStats[pick.cat].players[p.name] = (catStats[pick.cat].players[p.name] || 0) + 1;
+                        }
+                    });
+                });
+            });
+
+            const playedCats = Object.entries(catStats)
+                .filter(([, s]) => s.count > 0)
+                .sort((a, b) => b[1].count - a[1].count || (b[1].correct / b[1].total) - (a[1].correct / a[1].total));
+
+            // Top 5 meistgespielte Kategorien
+            if (playedCats.length === 0) {
+                topContainer.innerHTML = '<p class="text-xs text-slate-400 py-3">Noch keine Kategorien erfasst.</p>';
+            } else {
+                topContainer.innerHTML = playedCats.slice(0, 5).map(([catName, stat], idx) => {
+                    const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                    const who = Object.entries(stat.players)
+                        .sort((a, b) => b[1] - a[1])
+                        .map(([n, c]) => `${n} (${c}×)`)
+                        .join(', ');
+
+                    const pctClass = pct >= 75
+                        ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/15'
+                        : pct >= 50
+                            ? 'text-amber-600 dark:text-amber-400 bg-amber-500/15'
+                            : 'text-rose-600 dark:text-rose-400 bg-rose-500/15';
+
+                    return `
+                        <div class="py-2 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-[11px] font-bold text-slate-400 w-4">${idx + 1}.</span>
+                                    <span class="text-xs font-semibold text-slate-900 dark:text-white truncate">${catName}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 pl-6 truncate" title="${who}">
+                                    ${who}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0 font-mono tabular-nums">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">${stat.count}×</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${pctClass}">${pct}%</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
 
+            // Nie gewählte Standard-Kategorien (0x)
+            const neverChosen = STANDARD_CATEGORIES.filter(c => (catStats[c]?.count || 0) === 0);
+            avoidedContainer.innerHTML = neverChosen.length > 0
+                ? neverChosen.map(c => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60">${c}</span>`).join('')
+                : '<span class="text-xs text-slate-400 italic">Alle 10 Hauptkategorien wurden bereits gewählt.</span>';
+
+            // Selten gewählte Kategorien (1x)
+            const rareChosen = STANDARD_CATEGORIES.filter(c => (catStats[c]?.count || 0) === 1);
+            rareContainer.innerHTML = rareChosen.length > 0
+                ? rareChosen.map(c => {
+                    const st = catStats[c];
+                    const who = Object.keys(st.players)[0] || '';
+                    return `<span class="text-[11px] px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${c}${who ? ` <span class="text-slate-400">(${who})</span>` : ''}</span>`;
+                }).join('')
+                : '<span class="text-xs text-slate-400 italic">Keine Kategorie mit genau 1 Wahl.</span>';
+        }
+
+        // Vollständiges 12er-Grid (aufklappbar)
+        function renderCategoryGrid() {
+            const container = document.getElementById('category-grid');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const effectiveMatches = getEffectiveOpponentMatches();
             const catStats = {};
             CATEGORIES.forEach(c => catStats[c] = { count: 0, correct: 0, total: 0, players: {} });
 
@@ -1172,17 +1451,13 @@
                         catStats[p.cat1].count += 1;
                         catStats[p.cat1].correct += p.correct1;
                         catStats[p.cat1].total += 2;
-                        if (p.name) {
-                            catStats[p.cat1].players[p.name] = (catStats[p.cat1].players[p.name] || 0) + 1;
-                        }
+                        if (p.name) catStats[p.cat1].players[p.name] = (catStats[p.cat1].players[p.name] || 0) + 1;
                     }
                     if (catStats[p.cat2]) {
                         catStats[p.cat2].count += 1;
                         catStats[p.cat2].correct += p.correct2;
                         catStats[p.cat2].total += 2;
-                        if (p.name) {
-                            catStats[p.cat2].players[p.name] = (catStats[p.cat2].players[p.name] || 0) + 1;
-                        }
+                        if (p.name) catStats[p.cat2].players[p.name] = (catStats[p.cat2].players[p.name] || 0) + 1;
                     }
                 });
             });
@@ -1192,9 +1467,7 @@
             const sortedCategories = CATEGORIES.slice().sort((a, b) => {
                 const statA = catStats[a];
                 const statB = catStats[b];
-                if (statB.count !== statA.count) {
-                    return statB.count - statA.count;
-                }
+                if (statB.count !== statA.count) return statB.count - statA.count;
                 const pctA = statA.total > 0 ? statA.correct / statA.total : 0;
                 const pctB = statB.total > 0 ? statB.correct / statB.total : 0;
                 return pctB - pctA;
@@ -1203,16 +1476,10 @@
             sortedCategories.forEach(cat => {
                 const stat = catStats[cat];
                 const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-
                 const sortedCatPlayers = Object.entries(stat.players).sort((a, b) => b[1] - a[1]);
-                let playersText = 'Keine Einsätze';
-                if (sortedCatPlayers.length > 0) {
-                    const topCount = sortedCatPlayers[0][1];
-                    const topPlayers = sortedCatPlayers
-                        .filter(([_, cnt]) => cnt === topCount)
-                        .map(([name, cnt]) => `${name} (${cnt}×)`);
-                    playersText = topPlayers.join(', ');
-                }
+                const playersText = sortedCatPlayers.length > 0
+                    ? sortedCatPlayers.map(([name, cnt]) => `${name} (${cnt}×)`).join(', ')
+                    : '–';
 
                 let badgeClass = 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400';
                 if (stat.count > 0) {
@@ -1233,150 +1500,21 @@
                             <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">${stat.count}×</span> gewählt · ${stat.correct}/${stat.total} Pkt.
                         </div>
                         <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate" title="${playersText}">
-                            ${stat.count > 0 ? playersText : '–'}
+                            ${playersText}
                         </div>
                     </div>
-
                     <div class="mt-2.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1 overflow-hidden">
                         <div class="bg-sky-500 dark:bg-sky-400 h-1 rounded-full transition-all duration-300" style="width: ${(stat.count / maxCount) * 100}%"></div>
-                     </div>
+                    </div>
                 `;
                 container.appendChild(card);
             });
         }
 
-        function renderPositionAnalysis() {
-            const container = document.getElementById('position-analysis-grid');
-            container.innerHTML = '';
-
-            const effectiveMatches = getEffectiveOpponentMatches();
-
-            for (let pos = 1; pos <= 4; pos++) {
-                const playerCounts = {};
-                let totalPlayedInPos = 0;
-
-                effectiveMatches.forEach(m => {
-                    const p = m.players.find(x => x.pos === pos);
-                    if (p && p.name) {
-                        playerCounts[p.name] = (playerCounts[p.name] || 0) + 1;
-                        totalPlayedInPos++;
-                    }
-                });
-
-                const sortedPlayers = Object.entries(playerCounts).sort((a, b) => b[1] - a[1]);
-
-                const card = document.createElement('div');
-                card.className = "bg-slate-50/70 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-lg p-3.5";
-
-                let listHtml = sortedPlayers.map(([name, count]) => {
-                    const pct = Math.round((count / totalPlayedInPos) * 100);
-                    return `
-                       <div class="flex justify-between text-xs py-1">
-                            <span class="font-medium text-slate-800 dark:text-slate-200">${name}</span>
-                            <span class="font-mono text-slate-500 tabular-nums">${count}× <span class="text-slate-400">(${pct}%)</span></span>
-                      </div>
-                    `;
-                }).join('');
-
-                if (sortedPlayers.length === 0) listHtml = '<span class="text-slate-400 text-xs">Keine Daten</span>';
-
-                card.innerHTML = `
-                    <div class="flex justify-between items-center mb-2 pb-1.5 border-b border-slate-200/80 dark:border-slate-800">
-                        <span class="font-bold text-xs text-slate-900 dark:text-white">Position ${pos}</span>
-                        <span class="font-mono text-[11px] text-slate-400 tabular-nums">${totalPlayedInPos} Einsätze</span>
-                    </div>
-                    <div class="divide-y divide-slate-100 dark:divide-slate-800/60">${listHtml}</div>
-                `;
-                container.appendChild(card);
-            }
-        }
-
-        // Player Scouting Cards
-        function renderPlayerScouting() {
-            const container = document.getElementById('player-scout-container');
-            container.innerHTML = '';
-
-            const effectiveMatches = getEffectiveOpponentMatches();
-            const playerMap = {};
-
-            effectiveMatches.forEach(m => {
-                m.players.forEach(p => {
-                    if (!p.name) return;
-                    if (!playerMap[p.name]) {
-                        playerMap[p.name] = {
-                            name: p.name,
-                            positions: {},
-                            categories: {},
-                            matchCount: 0,
-                            correct: 0,
-                            total: 0
-                        };
-                    }
-                    const pm = playerMap[p.name];
-                    pm.matchCount += 1;
-                    pm.positions[p.pos] = (pm.positions[p.pos] || 0) + 1;
-
-                    pm.categories[p.cat1] = (pm.categories[p.cat1] || 0) + 1;
-                    pm.categories[p.cat2] = (pm.categories[p.cat2] || 0) + 1;
-
-                    pm.correct += (p.correct1 + p.correct2);
-                    pm.total += 4;
-                });
-            });
-
-            const players = Object.values(playerMap);
-            if (players.length === 0) {
-                container.innerHTML = '<p class="text-slate-400 text-xs py-2">Noch keine Spielerdaten vorhanden.</p>';
-                return;
-            }
-
-            players.forEach(p => {
-                const favPosEntry = Object.entries(p.positions).sort((a,b) => b[1] - a[1])[0];
-                p.primaryPos = favPosEntry ? parseInt(favPosEntry[0]) : 99;
-                p.primaryPosCount = favPosEntry ? favPosEntry[1] : 0;
-            });
-
-            players.sort((a, b) => {
-                if (a.primaryPos !== b.primaryPos) {
-                    return a.primaryPos - b.primaryPos;
-                }
-                return b.total - a.total;
-            });
-
-            players.forEach(p => {
-                const pct = p.total > 0 ? Math.round((p.correct / p.total) * 100) : 0;
-
-                const favCats = Object.entries(p.categories)
-                    .sort((a,b) => b[1] - a[1])
-                    .slice(0, 3)
-                    .map(([cat, count]) => `${cat} (${count}×)`);
-
-                const row = document.createElement('div');
-                row.className = "py-3 first:pt-0 last:pb-0 flex flex-wrap justify-between items-center gap-3";
-                row.innerHTML = `
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h4 class="font-semibold text-sm text-slate-900 dark:text-white">${p.name}</h4>
-                            <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 tabular-nums">
-                                ${p.primaryPosCount}/${p.matchCount} Spiele (Pos. ${p.primaryPos !== 99 ? p.primaryPos : '-'})
-                            </span>
-                        </div>
-                        <div class="text-xs text-slate-500 mt-1 tabular-nums">
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">${favCats.join(', ') || 'Keine'}</span>
-                        </div>
-                    </div>
-                    <div class="text-right font-mono tabular-nums">
-                        <div class="text-sm font-bold text-sky-600 dark:text-sky-400">${pct}%</div>
-                        <div class="text-[11px] text-slate-500">${p.correct} / ${p.total} Pkt.</div>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-        }
-
-        // Tactical Recommendations Engine
+        // Kurz-Fazit Engine
         function renderTacticalTips() {
             const list = document.getElementById('tactical-tips-list');
+            if (!list) return;
             list.innerHTML = '';
 
             const h2hList = Array.isArray(appData.headToHead) ? appData.headToHead : [];
@@ -1394,53 +1532,31 @@
                 const losses = h2hList.filter(d => d.ownScore < d.oppScore).length;
                 const avgDiff = h2hList.reduce((acc, d) => acc + (d.ownScore - d.oppScore), 0) / h2hList.length;
                 const diffText = avgDiff >= 0 ? `+${avgDiff.toFixed(1)}` : avgDiff.toFixed(1);
-                tips.push(`<strong>Direktvergleich (${h2hList.length} ${h2hList.length === 1 ? 'Spiel' : 'Spiele'}):</strong> ${wins} ${wins === 1 ? 'Sieg' : 'Siege'}, ${losses} ${losses === 1 ? 'Niederlage' : 'Niederlagen'} (Ø Punktedifferenz: ${diffText} Pkt.).`);
+                tips.push(`• <strong>Bilanz vs. Gegner:</strong> ${wins}S – ${losses}N (Ø Differenz ${diffText} Pkt.)`);
             }
 
             if (effectiveMatches.length > 0) {
-                const catCounts = {};
-                CATEGORIES.forEach(c => catCounts[c] = 0);
-                effectiveMatches.forEach(m => m.players.forEach(p => {
-                    catCounts[p.cat1]++;
-                    catCounts[p.cat2]++;
-                }));
-
-                const neverChosen = CATEGORIES.filter(c => catCounts[c] === 0);
-                if (neverChosen.length > 0) {
-                    tips.push(`<strong>Bisher gemieden:</strong> ${neverChosen.slice(0, 3).join(', ')} wurden noch nie gewählt.`);
-                }
-
                 const catStats = {};
-                CATEGORIES.forEach(c => catStats[c] = { correct: 0, total: 0 });
+                CATEGORIES.forEach(c => catStats[c] = { count: 0, correct: 0, total: 0 });
                 effectiveMatches.forEach(m => m.players.forEach(p => {
-                    catStats[p.cat1].correct += p.correct1;
-                    catStats[p.cat1].total += 2;
-                    catStats[p.cat2].correct += p.correct2;
-                    catStats[p.cat2].total += 2;
+                    catStats[p.cat1].count++; catStats[p.cat1].correct += p.correct1; catStats[p.cat1].total += 2;
+                    catStats[p.cat2].count++; catStats[p.cat2].correct += p.correct2; catStats[p.cat2].total += 2;
                 }));
 
-                const strongCats = Object.entries(catStats)
-                    .filter(([_, s]) => s.total >= 4)
-                    .map(([c, s]) => ({ c, pct: Math.round((s.correct / s.total) * 100) }))
-                    .sort((a,b) => b.pct - a.pct);
-
-                if (strongCats.length > 0 && strongCats[0].pct >= 75) {
-                    tips.push(`<strong>Stärkste Kategorie:</strong> ${strongCats[0].c} mit ${strongCats[0].pct}% Trefferquote.`);
+                const topCat = Object.entries(catStats).sort((a, b) => b[1].count - a[1].count)[0];
+                if (topCat && topCat[1].count > 0) {
+                    const pct = Math.round((topCat[1].correct / topCat[1].total) * 100);
+                    tips.push(`• <strong>Favorisiert:</strong> ${topCat[0]} (${topCat[1].count}× gewählt, ${pct}% Quote)`);
                 }
 
-                const pos1Players = {};
-                effectiveMatches.forEach(m => {
-                    const p = m.players.find(x => x.pos === 1);
-                    if (p) pos1Players[p.name] = (pos1Players[p.name] || 0) + 1;
-                });
-                const topPos1 = Object.entries(pos1Players).sort((a,b) => b[1] - a[1])[0];
-                if (topPos1 && (topPos1[1] / effectiveMatches.length) >= 0.6) {
-                    tips.push(`<strong>Konstante Pos. 1:</strong> ${topPos1[0]} spielt zu ${Math.round((topPos1[1]/effectiveMatches.length)*100)}% auf Position 1.`);
+                const neverChosen = STANDARD_CATEGORIES.filter(c => catStats[c].count === 0);
+                if (neverChosen.length > 0) {
+                    tips.push(`• <strong>Gemieden:</strong> ${neverChosen.length} Kategorien noch nie gewählt (u. a. ${neverChosen.slice(0, 2).join(', ')})`);
                 }
             }
 
             if (tips.length === 0) {
-                tips.push("Erfasse weitere Spieltage für tiefere Musteranalysen.");
+                tips.push("• Weitere Spieltage erfassen für tiefere Musteranalysen.");
             }
 
             tips.forEach(t => {
@@ -1448,6 +1564,54 @@
                 li.innerHTML = t;
                 list.appendChild(li);
             });
+        }
+
+        function exportData() {
+            const teamCode = appData.opponentName.replace(/\s+/g, '_');
+            const fileName = `Gegneranalyse_${teamCode}.json`;
+
+            const jsonStr = JSON.stringify(appData, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importDataPrompt() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.onchange = e => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = event => {
+                        try {
+                            const imported = JSON.parse(event.target.result);
+                            if (imported.matches) {
+                                appData = normalizeAppData(imported);
+                                expandedH2HDetails = {};
+                                saveToStorage();
+                                document.getElementById('opponent-name-input').value = appData.opponentName || '';
+                                document.getElementById('h2h-include-in-scouting').checked = appData.includeH2HInScouting;
+                                renderInputForm();
+                                renderH2HLineupInputs();
+                                renderAllAnalyses();
+                                showToast("Daten erfolgreich importiert");
+                            } else {
+                                showToast("Ungültiges JSON-Format");
+                            }
+                        } catch(err) {
+                            showToast("Fehler beim Lesen der Datei");
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
         }
     </script>
 </body>
