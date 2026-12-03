@@ -312,6 +312,47 @@
           "correct2": 2
         }
       ]
+    },
+    {
+      "round": 9,
+      "date": "3.12.2026",
+      "teamScore": 49,
+      "players": [
+        {
+          "name": "Lars",
+          "pos": 1,
+          "cat1": "Lifestyle & Technik",
+          "correct1": 1,
+          "cat2": "Lifestyle & Technik",
+          "correct2": 1
+        },
+        {
+          "name": "Leo",
+          "pos": 2,
+          "cat1": "Kunst & Kultur",
+          "correct1": 2,
+          "cat2": "Kunst & Kultur",
+          "correct2": 2
+        },
+        {
+          "name": "Oliver",
+          "pos": 3,
+          "cat1": "Politik & Wirtschaft",
+          "correct1": 2,
+          "cat2": "Literatur & Medien",
+          "correct2": 2
+        },
+        {
+          "name": "Henning",
+          "pos": 4,
+          "cat1": "Bonus 1",
+          "correct1": 1,
+          "cat2": "Sport & Spiele",
+          "correct2": 2
+        }
+      ]
     }
-  ]
+  ],
+  "headToHead": [],
+  "includeH2HInScouting": true
 }
