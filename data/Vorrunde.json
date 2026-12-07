@@ -40,455 +40,49 @@
     {
       "id": "BRE",
       "name": "Die Bremer Stadtquizzikanten"
+    },    
+{
+      "id": "A",
+      "name": "A"
+    },
+    {
+      "id": "B",
+      "name": "B"
+    },
+    {
+      "id": "C",
+      "name": "C"
+    },
+    {
+      "id": "D",
+      "name": "D"
+    },
+    {
+      "id": "E",
+      "name": "E"
+    },
+    {
+      "id": "F",
+      "name": "F"
+    },
+    {
+      "id": "G",
+      "name": "G"
+    },
+    {
+      "id": "H",
+      "name": "H"
+    },
+    {
+      "id": "I",
+      "name": "I"
+    },
+    {
+      "id": "J",
+      "name": "J"
     }
+
   ],
   "completedRounds": [
-    {
-      "round": 1,
-      "matches": [
-        {
-          "id": "r1_m1",
-          "home": "FBI",
-          "away": "QmK",
-          "result": "away_close",
-          "homeAddScore": 44,
-          "awayAddScore": 46
-        },
-        {
-          "id": "r1_m2",
-          "home": "HTQ",
-          "away": "QMQ",
-          "result": "away_close",
-          "homeAddScore": 24,
-          "awayAddScore": 28
-        },
-        {
-          "id": "r1_m3",
-          "home": "AFE",
-          "away": "SuR",
-          "result": "away_win",
-          "homeAddScore": 33,
-          "awayAddScore": 38
-        },
-        {
-          "id": "r1_m4",
-          "home": "AMP",
-          "away": "SWK",
-          "result": "home_win",
-          "homeAddScore": 52,
-          "awayAddScore": 30
-        },
-        {
-          "id": "r1_m5",
-          "home": "AQG",
-          "away": "BRE",
-          "result": "away_close",
-          "homeAddScore": 30,
-          "awayAddScore": 31
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "matches": [
-        {
-          "id": "r2_m1",
-          "home": "AQG",
-          "away": "HTQ",
-          "result": "home_win",
-          "homeAddScore": 31,
-          "awayAddScore": 16
-        },
-        {
-          "id": "r2_m2",
-          "home": "AMP",
-          "away": "SuR",
-          "result": "home_win",
-          "homeAddScore": 33,
-          "awayAddScore": 27
-        },
-        {
-          "id": "r2_m3",
-          "home": "BRE",
-          "away": "QmK",
-          "result": "home_win",
-          "homeAddScore": 36,
-          "awayAddScore": 22
-        },
-        {
-          "id": "r2_m4",
-          "home": "AFE",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 24,
-          "awayAddScore": 36
-        },
-        {
-          "id": "r2_m5",
-          "home": "FBI",
-          "away": "QMQ",
-          "result": "home_win",
-          "homeAddScore": 33,
-          "awayAddScore": 24
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "matches": [
-        {
-          "id": "r3_m1",
-          "home": "AFE",
-          "away": "FBI",
-          "result": "home_win",
-          "homeAddScore": 50,
-          "awayAddScore": 45
-        },
-        {
-          "id": "r3_m2",
-          "home": "AMP",
-          "away": "BRE",
-          "result": "home_win",
-          "homeAddScore": 52,
-          "awayAddScore": 30
-        },
-        {
-          "id": "r3_m3",
-          "home": "HTQ",
-          "away": "SWK",
-          "result": "away_close",
-          "homeAddScore": 42,
-          "awayAddScore": 46
-        },
-        {
-          "id": "r3_m4",
-          "home": "QMQ",
-          "away": "SuR",
-          "result": "away_win",
-          "homeAddScore": 26,
-          "awayAddScore": 41
-        },
-        {
-          "id": "r3_m5",
-          "home": "AQG",
-          "away": "QmK",
-          "result": "home_win",
-          "homeAddScore": 45,
-          "awayAddScore": 33
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "matches": [
-        {
-          "id": "r4_m1",
-          "home": "AQG",
-          "away": "SuR",
-          "result": "home_win",
-          "homeAddScore": 34,
-          "awayAddScore": 25
-        },
-        {
-          "id": "r4_m2",
-          "home": "AFE",
-          "away": "QMQ",
-          "result": "away_win",
-          "homeAddScore": 21,
-          "awayAddScore": 33
-        },
-        {
-          "id": "r4_m3",
-          "home": "BRE",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 21,
-          "awayAddScore": 38
-        },
-        {
-          "id": "r4_m4",
-          "home": "AMP",
-          "away": "QmK",
-          "result": "home_win",
-          "homeAddScore": 43,
-          "awayAddScore": 29
-        },
-        {
-          "id": "r4_m5",
-          "home": "FBI",
-          "away": "HTQ",
-          "result": "home_close",
-          "homeAddScore": 39,
-          "awayAddScore": 37
-        }
-      ]
-    },
-    {
-      "round": 5,
-      "matches": [
-        {
-          "id": "r5_m1",
-          "home": "FBI",
-          "away": "SuR",
-          "result": "draw",
-          "homeAddScore": 46,
-          "awayAddScore": 46
-        },
-        {
-          "id": "r5_m2",
-          "home": "AFE",
-          "away": "QmK",
-          "result": "away_close",
-          "homeAddScore": 36,
-          "awayAddScore": 37
-        },
-        {
-          "id": "r5_m3",
-          "home": "BRE",
-          "away": "HTQ",
-          "result": "home_close",
-          "homeAddScore": 40,
-          "awayAddScore": 38
-        },
-        {
-          "id": "r5_m4",
-          "home": "QMQ",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 28,
-          "awayAddScore": 39
-        },
-        {
-          "id": "r5_m5",
-          "home": "AMP",
-          "away": "AQG",
-          "result": "home_win",
-          "homeAddScore": 56,
-          "awayAddScore": 38
-        }
-      ]
-    },
-    {
-      "round": 6,
-      "matches": [
-        {
-          "id": "r6_m1",
-          "home": "SuR",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 29,
-          "awayAddScore": 39
-        },
-        {
-          "id": "r6_m2",
-          "home": "AFE",
-          "away": "BRE",
-          "result": "away_win",
-          "homeAddScore": 23,
-          "awayAddScore": 31
-        },
-        {
-          "id": "r6_m3",
-          "home": "QmK",
-          "away": "QMQ",
-          "result": "away_close",
-          "homeAddScore": 23,
-          "awayAddScore": 24
-        },
-        {
-          "id": "r6_m4",
-          "home": "AMP",
-          "away": "HTQ",
-          "result": "home_win",
-          "homeAddScore": 38,
-          "awayAddScore": 31
-        },
-        {
-          "id": "r6_m5",
-          "home": "AQG",
-          "away": "FBI",
-          "result": "away_close",
-          "homeAddScore": 30,
-          "awayAddScore": 34
-        }
-      ]
-    },
-    {
-      "round": 7,
-      "matches": [
-        {
-          "id": "r7_m1",
-          "home": "AFE",
-          "away": "AMP",
-          "result": "away_win",
-          "homeAddScore": 27,
-          "awayAddScore": 38
-        },
-        {
-          "id": "r7_m2",
-          "home": "BRE",
-          "away": "SuR",
-          "result": "home_close",
-          "homeAddScore": 35,
-          "awayAddScore": 34
-        },
-        {
-          "id": "r7_m3",
-          "home": "HTQ",
-          "away": "QmK",
-          "result": "away_close",
-          "homeAddScore": 29,
-          "awayAddScore": 31
-        },
-        {
-          "id": "r7_m4",
-          "home": "AQG",
-          "away": "QMQ",
-          "result": "away_win",
-          "homeAddScore": 23,
-          "awayAddScore": 37
-        },
-        {
-          "id": "r7_m5",
-          "home": "FBI",
-          "away": "SWK",
-          "result": "home_win",
-          "homeAddScore": 39,
-          "awayAddScore": 28
-        }
-      ]
-    },
-    {
-      "round": 8,
-      "matches": [
-        {
-          "id": "r8_m1",
-          "home": "AMP",
-          "away": "FBI",
-          "result": "away_close",
-          "homeAddScore": 50,
-          "awayAddScore": 51
-        },
-        {
-          "id": "r8_m2",
-          "home": "HTQ",
-          "away": "SuR",
-          "result": "away_close",
-          "homeAddScore": 40,
-          "awayAddScore": 42
-        },
-        {
-          "id": "r8_m3",
-          "home": "BRE",
-          "away": "QMQ",
-          "result": "away_win",
-          "homeAddScore": 26,
-          "awayAddScore": 35
-        },
-        {
-          "id": "r8_m4",
-          "home": "QmK",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 27,
-          "awayAddScore": 42
-        },
-        {
-          "id": "r8_m5",
-          "home": "AFE",
-          "away": "AQG",
-          "result": "away_win",
-          "homeAddScore": 34,
-          "awayAddScore": 43
-        }
-      ]
-    },
-    {
-      "round": 9,
-      "matches": [
-        {
-          "id": "r9_m1",
-          "home": "AMP",
-          "away": "QMQ",
-          "result": "home_win",
-          "homeAddScore": 49,
-          "awayAddScore": 35
-        },
-        {
-          "id": "r9_m2",
-          "home": "AQG",
-          "away": "SWK",
-          "result": "away_win",
-          "homeAddScore": 32,
-          "awayAddScore": 38
-        },
-        {
-          "id": "r9_m3",
-          "home": "BRE",
-          "away": "FBI",
-          "result": "away_win",
-          "homeAddScore": 29,
-          "awayAddScore": 48
-        },
-        {
-          "id": "r9_m4",
-          "home": "AFE",
-          "away": "HTQ",
-          "result": "away_win",
-          "homeAddScore": 32,
-          "awayAddScore": 37
-        },
-        {
-          "id": "r9_m5",
-          "home": "QmK",
-          "away": "SuR",
-          "result": "away_close",
-          "homeAddScore": 30,
-          "awayAddScore": 33
-        }
-      ]
-    }
-  ],
-  "currentPairings": [
-    {
-      "id": "r10_m1",
-      "home": "AMP",
-      "away": "SWK",
-      "result": "none",
-      "homeAddScore": 0,
-      "awayAddScore": 0
-    },
-    {
-      "id": "r10_m2",
-      "home": "FBI",
-      "away": "BRE",
-      "result": "none",
-      "homeAddScore": 0,
-      "awayAddScore": 0
-    },
-    {
-      "id": "r10_m3",
-      "home": "QMQ",
-      "away": "SuR",
-      "result": "none",
-      "homeAddScore": 0,
-      "awayAddScore": 0
-    },
-    {
-      "id": "r10_m4",
-      "home": "AQG",
-      "away": "QmK",
-      "result": "none",
-      "homeAddScore": 0,
-      "awayAddScore": 0
-    },
-    {
-      "id": "r10_m5",
-      "home": "HTQ",
-      "away": "AFE",
-      "result": "none",
-      "homeAddScore": 0,
-      "awayAddScore": 0
-    }
   ]
 }
